@@ -28,4 +28,4 @@ Multition dùng bộ lọc, hồ sơ năng lực và bài tuyển để người
 
 ## Assignment 3
 
-[Kiến trúc và kế hoạch phát hành](architecture/assignment-3.md) là tài liệu kỹ thuật chuẩn cho mobile, backend, cloud và CI/CD.
+[Đặc tả MVP và kiến trúc Assignment 3](architecture/assignment-3.md) tập hợp luồng nghiệp vụ, quyền dữ liệu, stack, kế hoạch phát hành và tiêu chí nghiệm thu để nhóm rà soát trước khi phân công.
