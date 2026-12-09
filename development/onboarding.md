@@ -34,7 +34,7 @@ Copy `.env.example` thành `.env` tại `multition-infra`, `multition-api` và
 
 ```bash
 cd multition-infra
-docker compose -f compose.dev.yaml up -d postgres minio
+docker compose -f compose.dev.yaml up -d postgres
 ```
 
 Chạy API, landing page và ứng dụng mobile ở các terminal riêng theo README của từng repo.
@@ -43,8 +43,8 @@ Chạy API, landing page và ứng dụng mobile ở các terminal riêng theo R
 
 - Mobile: `npm run typecheck && npm run lint`.
 - Web: `npm run lint && npm run typecheck && npm run build`.
-- API: `npm run typecheck && npm test && npm run build`.
-- Contracts (trong API repo): `npm run contracts:check`; commit generated types nếu thay đổi.
+- API: `npm run db:generate && npm run typecheck && npm test && npm run build`.
+- Contracts (trong API repo): chạy `npm run contracts:check` sau khi sinh Prisma Client. Commit spec và generated types nếu thay đổi.
 - Infra: `docker compose -f compose.dev.yaml config --quiet`.
 
 Feature thay đổi payload cần review DTO và contract OpenAPI phát sinh cùng pull request ở repo API.

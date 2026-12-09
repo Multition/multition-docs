@@ -17,12 +17,12 @@
 | GitHub Project | [Multition · MVP Development](https://github.com/orgs/Multition/projects/3) |
 | Research evidence | [Kết quả khảo sát tìm kiếm đồng đội](https://docs.google.com/spreadsheets/d/1psu8uWvu9DSsDXeeGCLJ9KWcaDzIQKc1x70J1XTbzUg/edit?usp=sharing) |
 
-## Phạm vi MVP
+## Phạm vi MVP Assignment 3
 
-- Khám phá cuộc thi và tìm kiếm/lọc cuộc thi, bài tuyển đội.
-- Hồ sơ kỹ năng, mục tiêu, lịch rảnh và bằng chứng năng lực có kiểm soát chia sẻ.
-- Bài tuyển, lời mời/ứng tuyển và xác nhận thành viên.
-- Chat trực tiếp, chat nhóm theo đội và thông báo cơ bản.
+- Đăng nhập Google và xây hồ sơ kỹ năng, lịch rảnh, mục tiêu và bằng chứng năng lực.
+- Khám phá và lọc cuộc thi hoặc bài tuyển đội.
+- Đăng bài tuyển, ứng tuyển, duyệt đơn và xác nhận thành viên. Ứng viên chọn có đính kèm CV khi gửi đơn.
+- Chat trực tiếp theo yêu cầu trò chuyện, chat nhóm gắn với đội và thông báo trong app.
 
 Multition dùng bộ lọc, hồ sơ năng lực và bài tuyển để người dùng tự chọn đồng đội.
 

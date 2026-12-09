@@ -2,21 +2,20 @@
 
 - Status: Accepted
 - Date: 2026-09-28
-- 2026-10-05 — Chốt phương án ban đầu gồm sáu repo và chuyển contracts vào Core API.
-- 2026-12-08 — Thu gọn còn năm repo theo phạm vi sản phẩm.
+- 2026-12-09 — Cập nhật phạm vi tuyển đội và nơi triển khai cho Assignment 3.
 
 ## Context
 
-Mobile, web và API có quy trình build và deploy riêng. Phương án ban đầu dành
-một repo cho AI. Phạm vi hiện tại tập trung vào ghép đội thủ công và chat.
+Mobile, landing page và API có quy trình build và deploy riêng. Việc duyệt đơn,
+cập nhật đội hình và cấp quyền chat cần được kiểm soát trong cùng backend.
 
 ## Decision
 
 - Dùng năm repository độc lập cho mobile, web, Core API, infra và docs.
-- Giữ profile, competition, team, invitation, authorization và hard constraints trong Core API modular monolith.
-- Dùng `multition-api/openapi/` làm nguồn OpenAPI/schema chuẩn giữa các repo.
-- Generated types được commit trong từng client để clone và kiểm tra độc lập;
-  chưa cần phát hành package contracts riêng.
+- Tổ chức nghiệp vụ hồ sơ, cuộc thi, bài tuyển, ứng tuyển, đội và chat theo module trong một NestJS API trên AWS EC2.
+- NestJS xử lý quyền nghiệp vụ và quyền truy cập CV. Supabase cung cấp Auth và PostgreSQL, Cloudflare R2 lưu CV.
+- NestJS sinh OpenAPI tại `multition-api/openapi/`. Mobile commit snapshot kiểu dữ liệu để clone và kiểm tra độc lập.
+- Landing page build riêng lên Cloudflare Workers Static Assets.
 
 ## Consequences
 

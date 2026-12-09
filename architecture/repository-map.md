@@ -3,8 +3,8 @@
 | Repository | Deployable | Data ownership | Không được làm |
 |---|---|---|---|
 | `multition-mobile` | Expo app | Local session/cache | Truy cập DB trực tiếp |
-| `multition-web` | Landing page tĩnh | Nội dung giới thiệu | Chứa business rules quan trọng |
-| `multition-api` | NestJS modular monolith | OpenAPI, Prisma schema và dữ liệu PostgreSQL | Phụ thuộc vào mã nguồn của client |
+| `multition-web` | React/Vite trên Cloudflare Workers Static Assets | Nội dung và file tĩnh công khai | Chứa business rules quan trọng |
+| `multition-api` | NestJS modular monolith trên AWS EC2 | OpenAPI, Prisma schema, nghiệp vụ và quyền xem CV | Phụ thuộc vào mã nguồn của client |
 | `multition-infra` | Compose/deploy config | Volumes/secrets references | Commit secret thật |
 | `multition-docs` | Không | Product/architecture knowledge | Trở thành nguồn API contract thứ hai |
 
