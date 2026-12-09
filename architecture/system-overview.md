@@ -3,7 +3,7 @@
 Multition tổ chức mã nguồn theo nhiều repo. Ứng dụng mobile dùng Core API
 để xử lý nghiệp vụ và lưu dữ liệu. Landing page triển khai độc lập.
 
-[Kiến trúc và kế hoạch phát hành Assignment 3](assignment-3.md) ghi stack và quy trình nhóm sẽ triển khai.
+[Đặc tả MVP và kiến trúc Assignment 3](assignment-3.md) ghi luồng nghiệp vụ, stack và quy trình nhóm sẽ triển khai.
 
 Sơ đồ cloud nằm cùng [phương án triển khai](assignment-3.md#ranh-giới-hệ-thống).
 
