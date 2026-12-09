@@ -1,5 +1,7 @@
 # AI Evaluation Plan
 
+> Kế hoạch lịch sử của phương án AI. Xem [ADR 0001](../adr/0001-multi-repo-modular-monolith.md) để biết phạm vi hiện hành.
+
 ## Baseline recommendation
 
 - Precision@3/5 do team leader đánh giá.

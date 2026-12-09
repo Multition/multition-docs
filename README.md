@@ -19,9 +19,13 @@
 
 ## Phạm vi MVP
 
-- Khám phá cuộc thi và tìm kiếm/lọc đội, thành viên.
+- Khám phá cuộc thi và tìm kiếm/lọc cuộc thi, bài tuyển đội.
 - Hồ sơ kỹ năng, mục tiêu, lịch rảnh và bằng chứng năng lực có kiểm soát chia sẻ.
 - Bài tuyển, lời mời/ứng tuyển và xác nhận thành viên.
 - Chat trực tiếp, chat nhóm theo đội và thông báo cơ bản.
 
-AI matching, agent, RAG, quảng cáo và marketplace khóa học nằm ngoài MVP.
+Multition dùng bộ lọc, hồ sơ năng lực và bài tuyển để người dùng tự chọn đồng đội.
+
+## Assignment 3
+
+[Kiến trúc và kế hoạch phát hành](architecture/assignment-3.md) là tài liệu kỹ thuật chuẩn cho mobile, backend, cloud và CI/CD.

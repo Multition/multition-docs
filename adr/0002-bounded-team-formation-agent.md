@@ -1,9 +1,9 @@
 # ADR 0002: Bounded Team Formation Agent
 
-- Status: Accepted
+- Status: Superseded by [ADR 0001](0001-multi-repo-modular-monolith.md)
 - Date: 2026-09-28
 
-> Architecture decision only. Agent behavior has not been implemented in the current scaffold.
+> Quyết định lịch sử cho phương án agent trước đây.
 
 ## Decision
 

@@ -1,9 +1,9 @@
 # ADR 0003: Tách bounded AI service khỏi Core API
 
-- Status: Accepted
+- Status: Superseded by [ADR 0001](0001-multi-repo-modular-monolith.md)
 - Date: 2026-09-28
 
-> Architecture decision only. Ranking, retrieval and RAG have not been implemented.
+> Quyết định lịch sử cho phương án tách AI service trước đây.
 
 ## Context
 
