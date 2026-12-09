@@ -2,21 +2,20 @@
 
 - Status: Accepted
 - Date: 2026-09-28
-- Updated: 2026-10-05 — chốt sáu repository, chuyển contracts vào Core API.
+- 2026-12-09 — Cập nhật phạm vi tuyển đội và nơi triển khai cho Assignment 3.
 
 ## Context
 
-Mobile, web và API có pipeline/deployment khác nhau. Tuy nhiên, tách AI/RAG thành microservice ngay từ đầu làm tăng chi phí hợp đồng API, secret, monitoring và local development.
+Mobile, landing page và API có quy trình build và deploy riêng. Việc duyệt đơn,
+cập nhật đội hình và cấp quyền chat cần được kiểm soát trong cùng backend.
 
 ## Decision
 
-- Dùng sáu repository độc lập cho mobile, web, Core API, AI, infra và docs.
-- Giữ profile, competition, team, invitation, authorization và hard constraints trong Core API modular monolith.
-- Tách AI service vì dùng Python/model tooling và cần evaluation/deployment độc lập.
-- AI service không sở hữu business database và không tự thực hiện hành động lên người dùng.
-- Dùng `multition-api/openapi/` làm nguồn OpenAPI/schema chuẩn giữa các repo.
-- Generated types được commit trong từng client để clone và kiểm tra độc lập;
-  chưa cần phát hành package contracts riêng.
+- Dùng năm repository độc lập cho mobile, web, Core API, infra và docs.
+- Tổ chức nghiệp vụ hồ sơ, cuộc thi, bài tuyển, ứng tuyển, đội và chat theo module trong một NestJS API trên AWS EC2.
+- NestJS xử lý quyền nghiệp vụ và quyền truy cập CV. Supabase cung cấp Auth và PostgreSQL, Cloudflare R2 lưu CV.
+- NestJS sinh OpenAPI tại `multition-api/openapi/`. Mobile commit snapshot kiểu dữ liệu để clone và kiểm tra độc lập.
+- Landing page build riêng lên Cloudflare Workers Static Assets.
 
 ## Consequences
 
@@ -24,4 +23,3 @@ Mobile, web và API có pipeline/deployment khác nhau. Tuy nhiên, tách AI/RAG
 - Thay đổi cross-repo có thể cần nhiều pull request.
 - Contract phải được review trước khi implement client hoặc service.
 - Local development cần clone các repo thành thư mục sibling.
-- Khi triển khai AI, Core API phải có fallback rõ ràng nếu AI service không sẵn sàng.

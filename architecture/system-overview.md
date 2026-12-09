@@ -1,62 +1,34 @@
 # System Overview
 
-Multition dùng multi-repo với một Core API làm system of record và một AI
-service Python riêng. Sơ đồ dưới đây là kiến trúc mục tiêu; codebase hiện tại chỉ
-là technical scaffold và chưa triển khai các luồng nghiệp vụ trong sơ đồ.
+Multition tổ chức mã nguồn theo nhiều repo. Ứng dụng mobile dùng Core API
+để xử lý nghiệp vụ và lưu dữ liệu. Landing page triển khai độc lập.
 
-```mermaid
-flowchart TB
-  Mobile[Expo Mobile] --> API[Core API - Express]
-  Web[React Web] --> API
-  Contracts[OpenAPI trong API repo] -. governs .-> Mobile
-  Contracts -. governs .-> Web
-  Contracts -. governs .-> API
-  Contracts -. governs .-> AI
-  API --> DB[(PostgreSQL + pgvector)]
-  API --> Storage[(S3 compatible storage)]
-  API --> Rules[Hard Constraints]
-  API --> Agent[Bounded Agent Orchestrator]
-  Agent --> AI[AI Service - FastAPI]
-  AI --> Ranker[Semantic Ranker]
-  AI --> RAG[Grounded Competition QA]
-  Agent --> Approval[Human Approval Queue]
-  Infra[Infra Repo] -. runs .-> API
-  Infra -. runs .-> AI
-  Infra -. runs .-> DB
-  Infra -. runs .-> Storage
-```
+[Kiến trúc và kế hoạch phát hành Assignment 3](assignment-3.md) ghi stack và quy trình nhóm sẽ triển khai.
+
+Sơ đồ cloud nằm cùng [phương án triển khai](assignment-3.md#ranh-giới-hệ-thống).
 
 ## Repository boundaries
 
 - `multition-mobile`: trải nghiệm chính cho học sinh/sinh viên.
-- `multition-web`: workspace cho organizer, moderator và team leader.
-- `multition-api`: Express scaffold, OpenAPI/schema chuẩn, database connection, migration và nơi sẽ chứa nghiệp vụ.
-- `multition-ai`: FastAPI scaffold cho ranking, retrieval, RAG và model evaluation sau này.
-- `multition-infra`: môi trường local, database, object storage và deployment config.
+- `multition-web`: landing page React/Vite, hướng phát hành trên Cloudflare Workers Static Assets.
+- `multition-api`: NestJS modular monolith, OpenAPI và Prisma migrations. Môi trường cloud dự kiến chạy trên AWS EC2 với Supabase và R2.
+- `multition-infra`: Docker Compose cho API và PostgreSQL local, hướng dẫn hạ tầng.
 - `multition-docs`: product definition, ADR, research và assignment artifacts.
-
-Mobile/web không gọi AI trực tiếp. Core API xác thực, giới hạn dữ liệu gửi sang
-AI, validate response và lưu audit trail trước khi trả kết quả cho client.
 
 ## Local ports
 
 | Service | Port |
 |---|---:|
 | API | 4000 |
-| AI service | 8000 |
 | Web | 5173 |
 | PostgreSQL | 5432 |
-| MinIO API | 9000 |
-| MinIO Console | 9001 |
 | Expo | do Expo CLI cấp |
 
 ## Trạng thái codebase hiện tại
 
-- Mobile và web chỉ có bootstrap screen để xác nhận framework chạy.
-- Core API và AI service chỉ có `GET /health`.
-- Migration chỉ bật `pgcrypto`, `pgvector` và tạo bảng theo dõi migration.
-- Contracts chỉ mô tả health endpoints.
-- Chưa có CRUD, authentication, matching, ranking, RAG hoặc agent loop.
+- Mobile có bootstrap screen để xác nhận framework chạy. Landing page đã có giao diện giới thiệu.
+- Core API có `GET /health`, `GET /ready` và Swagger tại `/api-docs`.
+- Các luồng nghiệp vụ, Supabase Auth, R2 và hạ tầng cloud nằm trong kế hoạch Assignment 3.
 
 Nhóm sẽ triển khai từng vertical slice thông qua Issues và Pull Requests sau khi
 chốt UI, database schema và API contract.

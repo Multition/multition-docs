@@ -4,7 +4,6 @@
 
 - Git và tài khoản có quyền đọc các repo trong organization.
 - Node.js 24, npm 11.
-- Python 3.12.
 - Docker Desktop với Compose v2.
 - Expo Go hoặc Android/iOS simulator nếu làm mobile.
 
@@ -25,39 +24,32 @@ Mở `multition-infra/Multition.code-workspace` bằng VS Code.
 cd multition-api && npm ci
 cd ../multition-web && npm ci
 cd ../multition-mobile && npm ci
-cd ../multition-ai
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -e '.[dev]'
-deactivate
 cd ..
 ```
 
-Copy `.env.example` thành `.env` tại `multition-infra`, `multition-api`,
-`multition-ai`, `multition-web` và `multition-mobile`. Không commit `.env`.
+Copy `.env.example` thành `.env` tại `multition-infra`, `multition-api` và
+`multition-mobile`. Giữ các file `.env` ở local.
 
 ## Start
 
 ```bash
 cd multition-infra
-docker compose -f compose.dev.yaml up -d postgres minio
+docker compose -f compose.dev.yaml up -d postgres
 ```
 
-Chạy AI, API, web và mobile ở các terminal riêng theo README của từng repo.
+Chạy API, landing page và ứng dụng mobile ở các terminal riêng theo README của từng repo.
 
 ## Before opening a pull request
 
 - Mobile: `npm run typecheck && npm run lint`.
 - Web: `npm run lint && npm run typecheck && npm run build`.
-- API: `npm run typecheck && npm test && npm run build`.
-- AI: `ruff check . && mypy src && pytest`.
-- Contracts (trong API repo): `npm run contracts:check`; commit generated types nếu thay đổi.
+- API: `npm run db:generate && npm run typecheck && npm test && npm run build`.
+- Contracts (trong API repo): chạy `npm run contracts:check` sau khi sinh Prisma Client. Commit spec và generated types nếu thay đổi.
 - Infra: `docker compose -f compose.dev.yaml config --quiet`.
 
-Feature thay đổi payload phải bắt đầu bằng pull request sửa `multition-api/openapi/`.
-Chạy `npm run contracts:sync` tại API repo để cập nhật types của mobile/web nếu
-các repo đã được clone cạnh nhau. Mỗi client commit snapshot generated của mình,
-nên clone riêng client vẫn cài dependencies và chạy kiểm tra được.
+Feature thay đổi payload cần review DTO và contract OpenAPI phát sinh cùng pull request ở repo API.
+Chạy `npm run contracts:sync` tại API repo để cập nhật types khi repo mobile nằm bên cạnh.
+Repo mobile commit snapshot generated để clone riêng và chạy kiểm tra được.
 Không merge client dựa trên payload chưa được contract hóa.
 
 ## Làm việc hằng ngày
@@ -77,4 +69,6 @@ git push -u origin feat/your-feature
 
 Mở pull request từ nhánh feature vào `main`, nhờ thành viên khác review và kiểm
 tra CI trước khi merge. Issue thuộc repo thực hiện công việc; GitHub Project ở
-Organization có thể gom các issue của cả sáu repo. Không khởi tạo Git ở thư mục cha.
+Organization có thể gom các issue của cả năm repo. Thư mục cha dùng để mở workspace.
+
+Xem [kiến trúc và quy trình release](../architecture/assignment-3.md) trước khi triển khai Assignment 3.
