@@ -28,4 +28,11 @@ Multition dùng bộ lọc, hồ sơ năng lực và bài tuyển để người
 
 ## Assignment 3
 
-[Kiến trúc và kế hoạch phát hành](architecture/assignment-3.md) là tài liệu kỹ thuật chuẩn cho mobile, backend, cloud và CI/CD.
+| Nội dung | Liên kết |
+| --- | --- |
+| Kiến trúc và nghiệp vụ | [Đặc tả MVP và kiến trúc Assignment 3](architecture/assignment-3.md) · [Tổng quan hệ thống](architecture/system-overview.md) |
+| Frontend mobile | [Expo app và hướng dẫn build APK](https://github.com/Multition/multition-mobile/blob/main/README.md) |
+| Landing page | [React/Vite và kế hoạch hosting](https://github.com/Multition/multition-web/blob/main/README.md) |
+| Backend và HTTP contract | [NestJS API](https://github.com/Multition/multition-api) · [Hướng dẫn API MVP v1](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) · [OpenAPI YAML](https://github.com/Multition/multition-api/blob/main/openapi/mvp-v1.yaml) |
+| Mô hình dữ liệu | [EERD v0 trên draw.io](architecture/eerd_v0.drawio.xml) · [Hướng dẫn và ràng buộc](architecture/eerd-drawing-guide.md) · [Cấu hình Prisma](https://github.com/Multition/multition-api/blob/main/prisma/schema.prisma) |
+| Hạ tầng và phát hành | [Docker Compose local](https://github.com/Multition/multition-infra/blob/main/compose.dev.yaml) · [Kế hoạch CI/CD, production và pilot](architecture/assignment-3.md#cicd-và-kiểm-chứng-phát-hành) |

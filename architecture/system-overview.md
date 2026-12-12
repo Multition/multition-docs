@@ -30,5 +30,4 @@ Sơ đồ cloud nằm cùng [phương án triển khai](assignment-3.md#ranh-gi�
 - Core API có `GET /health`, `GET /ready` và Swagger tại `/api-docs`.
 - Các luồng nghiệp vụ, Supabase Auth, R2 và hạ tầng cloud nằm trong kế hoạch Assignment 3.
 
-Nhóm sẽ triển khai từng vertical slice thông qua Issues và Pull Requests sau khi
-chốt UI, database schema và API contract.
+Nhóm triển khai từng luồng qua Issues và Pull Requests dựa trên [API contract MVP v1](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) và [EERD v0](eerd_v0.drawio.xml).
