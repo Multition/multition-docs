@@ -1,8 +1,6 @@
 # Multition · Đặc tả MVP và kiến trúc Assignment 3
 
-**Trạng thái tài liệu** · Đặc tả thiết kế dùng cho triển khai MVP Assignment 3.
-
-[Hợp đồng API MVP v1](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) ghi endpoint, quyền truy cập, mã lỗi và quy tắc thử lại. [EERD v0](eerd_v0.drawio.xml) và [hướng dẫn vẽ](eerd-drawing-guide.md) ghi mô hình dữ liệu và ràng buộc nghiệp vụ.
+**Trạng thái tài liệu** · Đặc tả bàn giao Assignment 3. [Phân công và các mốc tích hợp](../development/assignment-3-handoff.md)
 
 Multition giúp học sinh và sinh viên tìm cuộc thi, đăng bài tuyển đồng đội, ứng tuyển và lập đội dựa trên kỹ năng, lịch rảnh, mục tiêu và bằng chứng năng lực. Hành trình chính là **xem cuộc thi → xem bài tuyển → ứng tuyển → trưởng đội duyệt → tham gia đội và vào chat nhóm**.
 
@@ -15,8 +13,9 @@ Multition giúp học sinh và sinh viên tìm cuộc thi, đăng bài tuyển �
 | Thành viên đã xác nhận | Xem đội hình, trao đổi trong chat của đội, theo dõi cập nhật liên quan và có thể tự rời đội. |
 | Hồ sơ năng lực | Kỹ năng, vai trò, lịch rảnh, mục tiêu, dự án hoặc link portfolio/GitHub và CV PDF riêng tư. |
 | Chat và thông báo | Chat 1–1 theo yêu cầu trò chuyện, chat văn bản theo đội và hộp thông báo trong ứng dụng. |
+| Admin Multition | Xem đề xuất cuộc thi, chỉnh thông tin và xác minh, gộp đề xuất trùng hoặc từ chối. |
 
-Một người có thể là trưởng đội ở cuộc thi này và là ứng viên ở cuộc thi khác. Danh sách cuộc thi ban đầu do nhóm chuẩn bị từ nguồn chính thức. Phạm vi bản đầu tập trung vào ghép đội thủ công qua bài tuyển. Các hướng lời mời tham gia đội chủ động, tìm kiếm thành viên độc lập, ghép đội bằng AI và cổng riêng cho ban tổ chức nằm ngoài MVP.
+Một người có thể là trưởng đội ở cuộc thi này và là ứng viên ở cuộc thi khác. Nhóm chuẩn bị dữ liệu mẫu cuộc thi đã xác minh từ nguồn chính thức, gắn ID ổn định cho từng kỳ thi và dùng các bài tuyển mẫu để demo. Người dùng bổ sung cuộc thi qua đề xuất khi đăng bài. Phạm vi bản đầu tập trung vào ghép đội thủ công qua bài tuyển. Lời mời tham gia đội chủ động, tìm kiếm thành viên độc lập, ghép đội bằng AI và cổng riêng cho ban tổ chức nằm ngoài MVP.
 
 ## Luồng nghiệp vụ
 
@@ -28,14 +27,14 @@ Một người có thể là trưởng đội ở cuộc thi này và là ứng 
 
 ### Khám phá cuộc thi và bài tuyển
 
-1. Home có hai tab con **Cuộc thi nổi bật** và **Bài tuyển hiện tại**. Chọn tab nào để xem danh sách tương ứng và cuộn dọc.
-2. Tab Search dành cho **cuộc thi** và **đội/bài tuyển**. Người dùng chủ động đổi nhóm kết quả. Thanh tìm kiếm giữ cố định khi cuộn và mỗi tag lọc có nút gỡ riêng.
-3. Xem chi tiết cuộc thi để kiểm tra lĩnh vực, thời hạn và nguồn chính thức. Khi mở nguồn chính thức rồi quay lại, app giữ người dùng ở luồng đang xem.
+1. Home hiển thị **Cuộc thi nổi bật** trong một danh sách cuộn dọc. Người dùng có thể đổi lĩnh vực ngay trên Home.
+2. Search có hai tab **Đội đang tuyển** và **Cuộc thi**. Người dùng chủ động đổi tab và tìm theo từ khóa. Thanh tìm cố định khi cuộn. Tab **Cuộc thi** chỉ trả kết quả đã xác minh, còn bài tuyển đang mở có thể hiển thị cuộc thi **Chưa xác minh** ngay trên bài.
+3. Chi tiết một cuộc thi hiển thị thời hạn, nguồn chính thức và mục **Các đội thi đang tuyển** của đúng cuộc thi đó. Từ mỗi bài tuyển, người dùng có thể mở chi tiết rồi ứng tuyển. Khi quay lại từ nguồn chính thức, app giữ ngữ cảnh đang xem.
 4. Bài tuyển cho biết đội tuyển vai trò gì, còn bao nhiêu chỗ, yêu cầu kỹ năng và mức cam kết thời gian để người dùng quyết định ứng tuyển.
 
 ### Đăng, sửa và đóng bài tuyển
 
-1. Ở lần đăng đầu tiên, người dùng chọn cuộc thi, nhập tên đội, số thành viên mục tiêu và thông tin tuyển rồi xem trước. Khi đăng thành công, hệ thống đồng thời tạo đội, xác nhận người đăng là trưởng đội và gắn bài tuyển đầu tiên. Trưởng đội là thành viên đầu tiên được tính vào đội hình.
+1. Ở lần đăng đầu tiên, người dùng tìm cuộc thi đã xác minh theo từ khóa, nhập thông tin đội và bài tuyển rồi xem trước. Nếu chưa có cuộc thi, người dùng có thể điền thêm tên, ban tổ chức, lĩnh vực và link nguồn trong cùng form. Khi đăng thành công, hệ thống đồng thời liên kết cuộc thi, tạo đội, xác nhận người đăng là trưởng đội, tạo chat đội và xuất bản bài đầu tiên. Trưởng đội là thành viên đầu tiên được tính vào đội hình.
 2. Các lần sau, trưởng đội chọn đội mình quản lý. Mỗi bài tuyển có **một vai trò**, mô tả yêu cầu, số suất và hạn tuyển. Số thành viên mục tiêu phải nằm trong giới hạn quy mô mà cuộc thi công bố, nếu có.
 3. Chỉ trưởng đội có quyền đăng, sửa hoặc đóng bài của đội mình. Hệ thống chặn thao tác đăng hoặc thay đổi số lượng nếu tổng suất vượt hạn mức. Sau khi có đơn, trưởng đội có thể sửa mô tả. Đổi vai trò hoặc số suất sau mốc đó cần đóng bài hiện tại và đăng bài mới.
 4. Bài đang mở xuất hiện trong danh sách tuyển hiện tại. Khi bài đóng, hết hạn hoặc lấp đủ suất, bài dừng nhận đơn và các đơn đang chờ bị ảnh hưởng chuyển sang **Đã đóng** cùng lý do. Phần suất chưa lấp của bài đã đóng hoặc hết hạn trở lại hạn mức tuyển của đội.
@@ -43,6 +42,15 @@ Một người có thể là trưởng đội ở cuộc thi này và là ứng 
 **Số suất có thể đăng thêm** bằng số thành viên mục tiêu trừ số thành viên hiện tại đã xác nhận trên Multition, gồm trưởng đội, và trừ tổng số suất chưa lấp của các bài đang mở.
 
 Ví dụ, đội Nova có 3/4 thành viên và đang mở một suất developer. Hạn mức đăng thêm lúc này bằng 0. Một suất developer vẫn có thể nhận nhiều đơn ứng tuyển, với tối đa một ứng viên được duyệt vào suất đó.
+
+### Đề xuất và xác minh cuộc thi
+
+1. Đề xuất mới dùng trạng thái `PENDING_VERIFICATION`. Bài đang mở xuất hiện ngay trong Search → **Đội đang tuyển**. Cuộc thi chỉ xuất hiện kèm bài tuyển hoặc đơn liên quan trong thời gian chờ và chưa xuất hiện ở Home, Search → **Cuộc thi** hay form chọn cuộc thi.
+2. Ứng viên gửi, rút và theo dõi đơn trong thời gian chờ. Trưởng đội xem và có thể từ chối đơn. Hệ thống chỉ cho phép **chấp nhận ứng viên** khi cuộc thi đã xác minh.
+3. Admin xác minh sau khi kiểm tra nguồn và có thể chỉnh tên, ban tổ chức, URL chính thức, hạn hoặc thông tin liên quan. Hệ thống giữ nguyên `competitionId` khi xác minh. Home, Search, bài tuyển và đơn đọc từ cùng bản ghi. Sau khi xác minh, cuộc thi hiển thị trong danh mục và gợi ý đăng bài. Home hiển thị cuộc thi khi admin đánh dấu nổi bật.
+4. Nếu đề xuất trùng một kỳ thi đã xác minh, admin có thể gộp các đội phù hợp vào bản ghi đích, giữ bài và đơn theo ID cũ. Khi có đội xung đột do trưởng đội đã có đội ở đích hoặc sai quy mô đội, admin phải xác nhận đóng các bài còn mở của những đội xung đột. Nếu từ chối đề xuất, admin ghi lý do, bài còn mở và đơn đang chờ kết thúc, các bên liên quan nhận thông báo. Lịch sử vẫn có thể xem theo quyền.
+
+Chi tiết về khóa chống trùng URL, xác minh, quyền và xử lý đồng thời nằm trong [hợp đồng API](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md).
 
 ### Nộp và theo dõi đơn
 
@@ -53,7 +61,7 @@ Ví dụ, đội Nova có 3/4 thành viên và đang mở một suất developer
 ### Duyệt đơn và xác nhận thành viên
 
 1. Trưởng đội xem danh sách đơn thuộc bài của đội mình, mở hồ sơ ứng viên và xem CV nếu được chia sẻ.
-2. Chỉ xét được đơn đang chờ. Khi duyệt, backend kiểm tra quyền người duyệt, bài còn mở và còn hạn, vị trí còn suất, đội còn chỗ và ứng viên chưa thuộc đội nào trong cùng cuộc thi.
+2. Chỉ xét được đơn đang chờ. Khi chấp nhận, backend kiểm tra quyền người duyệt, cuộc thi đã xác minh, bài còn mở và còn hạn, vị trí còn suất, đội còn chỗ và ứng viên chưa thuộc đội nào trong cùng cuộc thi.
 3. Duyệt thành công **xác nhận gia nhập đội ngay**. Trạng thái đơn, số chỗ và tư cách thành viên được cập nhật trong cùng giao dịch. App hiển thị trạng thái mới và quyền vào chat nhóm.
 4. Mỗi người chỉ tham gia **một đội tại một thời điểm trong cùng một cuộc thi**. Khi người đó có đội, các đơn còn chờ của họ trong cùng cuộc thi đóng với lý do **Đã có đội trong cuộc thi**.
 5. Hai lượt duyệt cùng tranh suất cuối hoặc cùng duyệt một ứng viên vào hai đội phải cho kết quả hợp lệ. Gửi lại thao tác sau lỗi mạng giữ đúng một đơn hoặc một tư cách thành viên đã được xác nhận.
@@ -68,7 +76,7 @@ Ví dụ, đội Nova có 3/4 thành viên và đang mở một suất developer
 
 - **Chat 1–1.** Từ hồ sơ hoặc bài tuyển, người dùng có thể gửi yêu cầu trò chuyện. Người nhận có thể chấp nhận, bỏ qua hoặc chặn. Chấp nhận yêu cầu cấp quyền nhắn tin riêng.
 - **Chat nhóm.** Mỗi đội có một hội thoại văn bản. Thành viên hiện tại xem lịch sử và gửi tin. Backend kiểm tra tư cách thành viên mỗi khi đọc hoặc gửi.
-- **Thông báo.** Theo dõi các sự kiện có liên quan như đơn mới, kết quả xét đơn, yêu cầu trò chuyện và tin nhắn. Khi mở thông báo, app lấy trạng thái hiện tại của đơn hoặc hội thoại.
+- **Thông báo.** Theo dõi đơn mới, kết quả xét đơn, kết quả xác minh cuộc thi, yêu cầu trò chuyện và tin nhắn. Khi mở thông báo, app lấy trạng thái hiện tại của bài tuyển, đơn hoặc hội thoại tương ứng.
 
 ## Trạng thái và quyền dữ liệu
 
@@ -93,6 +101,7 @@ Ví dụ, đội Nova có 3/4 thành viên và đang mở một suất developer
 | Rời đội hoặc loại thành viên | Thành viên thường có thể tự rời. Trưởng đội có thể loại thành viên khác trong đội mình quản lý. |
 | Mở CV từ một đơn ứng tuyển | Chủ CV. Trưởng đội được xem nếu có quyền xét đơn, đơn còn đang chờ và ứng viên đang chia sẻ CV cho đơn đó. |
 | Xem lịch sử và gửi trong chat nhóm | Thành viên hiện tại của đội. |
+| Xem hàng chờ, xác minh và chỉnh cuộc thi | Admin Multition được cấp quyền phía backend. |
 
 ### Lưu và chia sẻ CV
 
@@ -135,10 +144,10 @@ NestJS triển khai như **một ứng dụng modular monolith**. Controller x�
 | --- | --- |
 | `Auth` | Xác thực phiên Supabase và xác định người dùng cho các thao tác tiếp theo. |
 | `Profiles` | Hồ sơ, bằng chứng năng lực và quyền sở hữu CV. |
-| `Competitions` | Danh sách, chi tiết và lọc cuộc thi. |
+| `Competitions` | Danh mục đã xác minh, tìm theo từ khóa, đề xuất và thao tác xác minh của admin. |
 | `Recruitment` | Đội, bài tuyển, đơn ứng tuyển, quyền xem CV theo đơn và xác nhận thành viên. |
 | `Messaging` | Yêu cầu trò chuyện 1–1, tin nhắn và quyền truy cập chat đội theo tư cách thành viên. |
-| `Notifications` | Cập nhật liên quan đến đơn ứng tuyển và hội thoại trong ứng dụng. |
+| `Notifications` | Cập nhật đơn ứng tuyển, kết quả xác minh cuộc thi và hội thoại trong ứng dụng. |
 
 NestJS xác thực access token Supabase và dùng định danh `sub` để ánh xạ tài khoản. Quyền duyệt đơn, xem CV và đọc chat dựa trên dữ liệu nghiệp vụ trong PostgreSQL. Khi EC2 kết nối Postgres qua IPv4, dùng địa chỉ Session pooler từ Supabase.
 
@@ -149,10 +158,10 @@ Landing page phục vụ nội dung giới thiệu và phân phối APK. Mã ngu
 - `src/app/` chứa route và điều hướng Expo Router.
 - `src/features/<feature>/` chứa giao diện, hook ViewModel và lớp truy cập API của tính năng. Tách file theo trách nhiệm khi tính năng cần.
 - View nhận dữ liệu và hành động từ ViewModel. ViewModel phối hợp query, mutation và trạng thái hiển thị. API client gửi request và chuẩn hóa lỗi. OpenAPI là nguồn kiểu dữ liệu truyền qua HTTP.
-- Dữ liệu server dùng query cache. Trạng thái như ô tìm, tag lọc và modal dùng state tại màn hình hoặc ViewModel. Khi app quay lại foreground hoặc kết nối phục hồi, tải lại dữ liệu cần thiết.
+- Dữ liệu server dùng query cache. Từ khóa theo từng tab và modal dùng state tại màn hình hoặc ViewModel. Khi app quay lại foreground hoặc kết nối phục hồi, tải lại dữ liệu cần thiết.
 - Chat bản đầu dùng REST, tải định kỳ khi mở hội thoại và đồng bộ lại sau khi có mạng. Socket.IO được cân nhắc nếu pilot cho thấy độ trễ ảnh hưởng trải nghiệm.
 
-Ví dụ, khi người dùng gỡ một tag ở Search, ViewModel cập nhật bộ lọc, query tải danh sách mới và View hiển thị kết quả. Các màn hình chính cần thể hiện trạng thái đang tải, trống, lỗi và thử lại.
+Khi người dùng đổi từ khóa, ViewModel tải lại trang đầu cho tab hiện tại. Sau khi admin xử lý đề xuất, app làm mới danh mục, chi tiết bài tuyển, đơn và thông báo liên quan. Các màn hình chính cần thể hiện trạng thái đang tải, trống, lỗi và thử lại.
 
 ## Tiêu chí nghiệm thu
 
@@ -168,7 +177,9 @@ Ví dụ, khi người dùng gỡ một tag ở Search, ViewModel cập nhật b
 | Mất mạng sau khi gửi hoặc duyệt | App hiển thị trạng thái phù hợp và đồng bộ khi kết nối lại. Thử lại không tạo đơn hoặc thành viên trùng. |
 | Đóng bài khi còn đơn đang chờ | Bài dừng nhận đơn, ứng viên thấy trạng thái đã đóng cùng lý do và các suất chưa lấp trở lại hạn mức tuyển của đội. |
 | Rời đội hoặc bị loại | Đội hình cập nhật, quyền chat nhóm kết thúc, lịch sử đơn và tin nhắn đã gửi được giữ. Đội có thêm hạn mức mở bài khi có chỗ trống. |
-| Home và Search | Đổi tab đổi đúng danh sách, gỡ một tag chỉ bỏ bộ lọc đó, quay lại từ link chính thức giữ được ngữ cảnh. |
+| Home và Search | Home và Search mở cùng ID cuộc thi. Chi tiết chỉ liệt kê bài thuộc cuộc thi đó. Search dùng từ khóa, đổi tab theo thao tác người dùng và giữ ngữ cảnh khi quay lại từ link chính thức. |
+| Đề xuất, ứng tuyển và xác minh | Bài tuyển lên Search ngay khi còn mở. Cuộc thi đang chờ chỉ xuất hiện kèm bài. Ứng viên nộp đơn được, trưởng đội xác nhận sau xác minh. Chỉnh tên hoặc URL giữ nguyên ID và được phản ánh trên toàn luồng. |
+| Gộp trùng và từ chối | Tài khoản thường không gọi được API admin. Gộp không đổi ID bài và đơn. Từ chối hoặc đóng đội xung đột kết thúc đúng bài còn mở và đơn còn chờ, đồng thời giữ lịch sử. |
 
 ## CI/CD và kiểm chứng phát hành
 
@@ -182,10 +193,10 @@ Ví dụ, khi người dùng gỡ một tag ở Search, ViewModel cập nhật b
 
 Chuỗi triển khai quan trọng nhất là **đăng nhập → xem cuộc thi → ứng tuyển → duyệt vào đội → mở chat nhóm**. Kiểm tra quyền, lỗi mạng, trạng thái trống và retry trên luồng này trước khi mời tester.
 
-## Trạng thái triển khai
+## Trạng thái bàn giao
 
-Workspace hiện có scaffold Expo và NestJS, OpenAPI của các endpoint hệ thống, landing page React/Vite, CI, Docker Compose local và cấu hình EAS. Contract nghiệp vụ `/v1` và EERD là cơ sở để triển khai các controller, màn hình và Prisma migration. Việc tích hợp Supabase Auth, R2 và Sentry, triển khai API lên AWS EC2 và phát hành landing page lên Cloudflare thuộc kế hoạch triển khai. Landing page Vercel là sản phẩm tham chiếu Assignment 2.
+Workspace hiện có scaffold NestJS/OpenAPI, CI, build React/Vite và cấu hình EAS. Các luồng nghiệp vụ, kết nối Supabase, R2, triển khai AWS và phát hành landing page lên Cloudflare là các phần sẽ được triển khai. Landing page Vercel là sản phẩm tham chiếu Assignment 2.
 
-Nhóm kiểm chứng luồng đăng nhập và tuyển đội từ app đến database trên môi trường local trước, rồi lặp lại trên APK kết nối qua HTTPS. [Hướng dẫn setup](../development/onboarding.md)
+Nhóm triển khai theo [phân công và mốc tích hợp](../development/assignment-3-handoff.md). Đối chiếu luồng với [API contract](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) và [EERD](eerd_v0.drawio.xml) trước khi mở pull request.
 
 Đối chiếu bản phát hành với đề Assignment 3 trên BK LMS. Báo cáo nêu phiên bản APK, phần đã hiện thực, minh chứng CI/CD, kiểm thử, pilot và kết quả giám sát. Landing page cập nhật link tải và hướng dẫn cài khi có APK đã kiểm chứng. Bộ nộp gồm poster PDF A0 cùng các liên kết yêu cầu. Khai báo sử dụng công cụ AI theo mục 5 của đề, gồm `AI_ASSISTANCE.md` trong các repo mã nguồn và tuyên bố trong báo cáo.

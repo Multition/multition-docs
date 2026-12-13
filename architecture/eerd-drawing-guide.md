@@ -1,5 +1,7 @@
 # Multition · Hướng dẫn vẽ EERD trên draw.io
 
+[Bản EERD Draw.io cập nhật](eerd_v0.drawio.xml) dùng cách ánh xạ 18 bảng của nhóm. Các mục bên dưới mô tả EERD khái niệm, với quy tắc ánh xạ PostgreSQL ở phần cuối.
+
 ## Đề tài và sản phẩm
 
 **Đề tài** là ứng dụng mobile hỗ trợ học sinh và sinh viên tìm đồng đội cho các cuộc thi học thuật. Khi thông tin cuộc thi và bài tuyển nằm rải rác ở nhiều kênh, người tìm đội khó biết vị trí nào còn trống và người tuyển khó đối chiếu kỹ năng, mức cam kết và minh chứng năng lực của ứng viên.
@@ -11,8 +13,6 @@
 ## Chuẩn bị bản vẽ
 
 Vẽ **một EERD Chen với 14 thực thể**. Đặt hồ sơ và CV phía trên, cuộc thi và ứng tuyển ở giữa, chat và thông báo phía dưới hoặc bên phải.
-
-[Bản EERD v0](eerd_v0.drawio.xml) thể hiện phương án 18 thực thể, gồm ba thực thể yếu cho kỹ năng và lĩnh vực quan tâm cùng `IdempotencyRecord`. Hướng dẫn bên dưới giữ ba tập giá trị dưới dạng ellipse đôi và ghi cơ chế retry ở phần ánh xạ dữ liệu.
 
 | Bước | Cụm | Thực thể mới | Tổng số thực thể |
 | --- | --- | ---: | ---: |
@@ -52,7 +52,7 @@ Ví dụ `Team — 1 — ĐĂNG — N — RecruitmentPost`. Đặt `1` sát `Tea
 
 | # | Thực thể | Định danh | Thuộc tính |
 | --- | --- | --- | --- |
-| 4 | `Competition` | `competitionId` | `title`, `organizerName`, `category`, `description`, `coverImageUrl`, `locationLabel`, `mode`, `registrationDeadlineAt`, `officialUrl`, `minTeamSize`, `maxTeamSize`, `featured` |
+| 4 | `Competition` | `competitionId` | `title`, `organizerName`, `category`, `description`, `coverImageUrl`, `locationLabel`, `mode`, `registrationDeadlineAt`, `officialUrl`, `minTeamSize`, `maxTeamSize`, `featured`, `verificationStatus`, `reviewReason`, `createdAt` |
 | 5 | `Team` | `teamId` | `name`, `targetTeamSize`, `createdAt` |
 | 6 | `TeamMembership` | `membershipId` | `role`, `joinedAt`, `endedAt` |
 | 7 | `RecruitmentPost` | `postId` | `role`, `slotsTotal`, `description`, `commitmentMode`, `minHoursPerWeek`, `maxHoursPerWeek`, `goal`, `closesAt`, `status`, `createdAt`, `updatedAt`, **`requiredSkills`** |
@@ -63,6 +63,7 @@ Vẽ `requiredSkills` bằng ellipse đôi. Quan hệ tham gia đội đi qua `T
 | Thực thể A | Cạnh A | Hình thoi | Cạnh B | Thực thể B |
 | --- | --- | --- | --- | --- |
 | `Competition` | `1` | `CÓ_ĐỘI` | `N` | `Team` |
+| `Competition` (bản ghi đích) | `1` | `GỘP_VÀO` | `N` | `Competition` (đề xuất nguồn) |
 | `Team` | `1` | `CÓ_LƯỢT_THAM_GIA` | `N` | `TeamMembership` |
 | `UserProfile` | `1` | `THAM_GIA` | `N` | `TeamMembership` |
 | `Team` | `1` | `ĐĂNG` | `N` | `RecruitmentPost` |
@@ -78,6 +79,8 @@ Vẽ `requiredSkills` bằng ellipse đôi. Quan hệ tham gia đội đi qua `T
 3. **Đơn và kết quả duyệt.** Bài có thể chưa có đơn. Mỗi đơn thuộc một ứng viên và một bài, với tối đa một đơn cho mỗi cặp ứng viên và bài tuyển. Đơn `ACCEPTED` tạo đúng một membership. Membership trưởng đội có nguồn từ thao tác tạo đội. Mỗi lần tái gia nhập dùng một `membershipId` mới.
 4. **Số suất.** Hạn mức đăng thêm bằng quy mô mục tiêu trừ số thành viên hiện tại và trừ tổng suất chưa lấp trên các bài mở còn hạn. Mỗi bài tuyển một `role` với `slotsTotal` suất. Khi đã có đơn, vai trò và số suất được khóa. Các thao tác đăng, sửa số suất và duyệt kiểm tra hạn mức trong giao dịch ghi.
 5. **CV theo từng đơn.** Ứng viên có quyền nộp đơn chưa đính kèm CV. CV được gắn vào đơn phải thuộc ứng viên. Trưởng đội được cấp link khi đơn còn `PENDING` và CV còn được chia sẻ. Thay hoặc gỡ CV làm phiên bản cũ hết hiệu lực chia sẻ.
+6. **Xác minh.** Dùng ràng buộc duy nhất theo URL HTTPS chuẩn hóa trong hai trạng thái `PENDING_VERIFICATION` và `VERIFIED`. Xác minh cập nhật cùng bản ghi. Giao dịch xác nhận ứng viên yêu cầu `VERIFIED`. `reviewReason` dành cho đề xuất bị từ chối. Bài tuyển ghi `moderationClosedReason` khi đóng do admin.
+7. **Gộp và từ chối.** Ánh xạ `GỘP_VÀO` thành FK tự tham chiếu `mergedIntoCompetitionId` chỉ có trên nguồn `MERGED`, trỏ tới đích `VERIFIED`. Cập nhật `Team.competitionId` và khóa ghép của membership cho đội được chuyển trong cùng giao dịch. Đội xung đột giữ bản ghi nguồn. Cập nhật lý do đóng bài, đơn và thông báo cùng giao dịch, giữ lịch sử và tư cách thành viên. Bài đã hết hạn xử lý theo quy tắc hết hạn.
 
 | Thuộc tính | Giá trị |
 | --- | --- |
@@ -85,8 +88,10 @@ Vẽ `requiredSkills` bằng ellipse đôi. Quan hệ tham gia đội đi qua `T
 | `mode`, `availabilityMode`, `commitmentMode` | `ONLINE`, `IN_PERSON`, `HYBRID` |
 | `TeamMembership.role` | `CAPTAIN`, `MEMBER` |
 | `RecruitmentPost.status` | `OPEN`, `CLOSED`, `EXPIRED`, `FILLED` |
+| `Competition.verificationStatus` | `PENDING_VERIFICATION`, `VERIFIED`, `REJECTED`, `MERGED` |
+| `RecruitmentPost.moderationClosedReason` | `COMPETITION_REJECTED`, `COMPETITION_MERGE_CONFLICT` hoặc trống. |
 | `Application.status` | `PENDING`, `ACCEPTED`, `REJECTED`, `WITHDRAWN`, `CLOSED` |
-| `Application.closedReason` | `POST_CLOSED`, `POST_EXPIRED`, `POST_FILLED`, `ALREADY_IN_TEAM`. Chỉ có giá trị khi đơn `CLOSED`. |
+| `Application.closedReason` | `POST_CLOSED`, `POST_EXPIRED`, `POST_FILLED`, `ALREADY_IN_TEAM`, `COMPETITION_REJECTED`, `COMPETITION_MERGE_CONFLICT`. Chỉ có giá trị khi đơn `CLOSED`. |
 
 `registrationDeadlineAt` là hạn đăng ký chính thức. `closesAt` là hạn nhận đơn trên Multition. Khi bài mở hết hạn, đơn đang chờ chuyển `CLOSED` với lý do `POST_EXPIRED` và `resolvedAt = closesAt`.
 
@@ -136,8 +141,9 @@ Vẽ `requiredSkills` bằng ellipse đôi. Quan hệ tham gia đội đi qua `T
 | `Application` | `1` | `THÔNG_BÁO_VỀ_ĐƠN` | `N` | `Notification` |
 | `ChatRequest` | `1` | `THÔNG_BÁO_VỀ_YÊU_CẦU_CHAT` | `N` | `Notification` |
 | `Message` | `1` | `THÔNG_BÁO_TIN_NHẮN` | `N` | `Notification` |
+| `RecruitmentPost` | `1` | `THÔNG_BÁO_VỀ_BÀI_TUYỂN` | `N` | `Notification` |
 
-Mỗi thông báo có đúng một người nhận. Thông báo hệ thống có thể bỏ trống tác nhân. Ghi cạnh ba đường nguồn rằng **mỗi thông báo chọn đúng một nguồn phù hợp với `type`**. `readAt` rỗng biểu thị chưa đọc.
+Mỗi thông báo có đúng một người nhận. Thông báo hệ thống có thể bỏ trống tác nhân. Ghi cạnh các đường nguồn rằng **mỗi thông báo chọn đúng một nguồn phù hợp với `type`**. `readAt` rỗng biểu thị chưa đọc.
 
 | Nguồn | `type` | Đích khi mở thông báo |
 | --- | --- | --- |
@@ -145,6 +151,7 @@ Mỗi thông báo có đúng một người nhận. Thông báo hệ thống có
 | `ChatRequest` | `CHAT_REQUEST_RECEIVED` | Yêu cầu trò chuyện |
 | `ChatRequest` | `CHAT_REQUEST_ACCEPTED` | Hội thoại trực tiếp được tạo từ yêu cầu |
 | `Message` | `MESSAGE_RECEIVED` | Hội thoại chứa tin nhắn |
+| `RecruitmentPost` | `COMPETITION_VERIFIED`, `COMPETITION_REJECTED`, `COMPETITION_MERGED` | Bài tuyển gần nhất của đội tại thời điểm xử lý |
 
 Chống tạo thông báo trùng theo **người nhận + loại sự kiện + bản ghi nguồn**. Hai tin nhắn khác nhau trong cùng hội thoại là hai sự kiện riêng.
 
@@ -157,7 +164,8 @@ Chống tạo thông báo trùng theo **người nhận + loại sự kiện + b
 ## Rà bản vẽ
 
 - [ ] Đếm 14 hình chữ nhật và ba ellipse đôi `skills`, `interests`, `requiredSkills`.
-- [ ] Đặt đúng `1` hoặc `N` ở từng đầu của 22 hình thoi. Ghi điều kiện tham gia bắt buộc hoặc tùy chọn bằng chữ tại các quan hệ cần thiết.
+- [ ] Đặt đúng `1` hoặc `N` ở từng đầu của 24 hình thoi. Ghi điều kiện tham gia bằng chữ tại các quan hệ cần thiết.
+- [ ] Cuộc thi có trạng thái xác minh và quan hệ tự tham chiếu cho bản ghi được gộp. Thông báo xác minh trỏ tới bài tuyển.
 - [ ] Ghi điều kiện `endedAt IS NULL`, quy tắc một đội mỗi cuộc thi và quy tắc đơn `ACCEPTED` sinh một membership.
 - [ ] Ghi điều kiện CV thuộc người nộp đơn và quyền cấp link khi đơn còn chờ.
 - [ ] `Conversation` có vòng `d`, đường đôi và đúng hai nhánh subtype.

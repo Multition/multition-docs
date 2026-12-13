@@ -44,13 +44,12 @@ Chạy API, landing page và ứng dụng mobile ở các terminal riêng theo R
 - Mobile: `npm run typecheck && npm run lint`.
 - Web: `npm run lint && npm run typecheck && npm run build`.
 - API: `npm run db:generate && npm run typecheck && npm test && npm run build`.
-- Contracts (trong API repo): chạy `npm run contracts:check` sau khi sinh Prisma Client. Commit spec và generated types nếu thay đổi.
+- Contracts (trong API repo): chạy `npm run contracts:check` sau khi sinh Prisma Client. Lệnh kiểm tra đặc tả MVP lẫn bản xuất từ NestJS. Commit spec và generated types nếu thay đổi.
 - Infra: `docker compose -f compose.dev.yaml config --quiet`.
 
-Feature thay đổi payload cần review DTO và contract OpenAPI phát sinh cùng pull request ở repo API.
-Chạy `npm run contracts:sync` tại API repo để cập nhật types khi repo mobile nằm bên cạnh.
-Repo mobile commit snapshot generated để clone riêng và chạy kiểm tra được.
-Không merge client dựa trên payload chưa được contract hóa.
+Feature thay đổi endpoint hoặc payload cần review `openapi/mvp-v1.yaml` và DTO cùng pull request ở repo API.
+Chạy `npm run contracts:sync` tại API repo để cập nhật `mvp-v1.d.ts` và `core-api.d.ts` khi repo mobile nằm bên cạnh.
+Repo mobile commit hai snapshot để clone riêng và kiểm tra độc lập. Dùng `mvp-v1.d.ts` khi làm UI với mock và thay bằng API chạy thật sau khi endpoint sẵn sàng.
 
 ## Làm việc hằng ngày
 
@@ -71,4 +70,4 @@ Mở pull request từ nhánh feature vào `main`, nhờ thành viên khác revi
 tra CI trước khi merge. Issue thuộc repo thực hiện công việc; GitHub Project ở
 Organization có thể gom các issue của cả năm repo. Thư mục cha dùng để mở workspace.
 
-Xem [kiến trúc và quy trình release](../architecture/assignment-3.md) trước khi triển khai Assignment 3.
+Xem [phân công và đầu ra bàn giao](assignment-3-handoff.md) và [kiến trúc và quy trình release](../architecture/assignment-3.md) trước khi triển khai Assignment 3.
