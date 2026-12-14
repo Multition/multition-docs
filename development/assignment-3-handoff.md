@@ -44,7 +44,7 @@ Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho q
 | --- | --- |
 | **1. Khám phá** | Quốc chuẩn bị migration và seed cho cuộc thi, đội và bài tuyển. Hoàng hiện thực API đọc. Trung dùng kiểu DTO từ OpenAPI để làm UI với dữ liệu mẫu trong lúc chờ API rồi chuyển sang API chạy thực. Demo được **Home → chi tiết cuộc thi → bài tuyển**. Home, Search và form đăng dùng cùng ID cho mỗi kỳ thi. |
 | **2. Nghiệp vụ MVP** | Hoàn thành **đăng tuyển → gửi đơn → duyệt → vào đội → chat nhóm**, kèm đề xuất và xử lý cuộc thi, hồ sơ/CV, chat 1–1 và thông báo. Kiểm tra riêng ứng tuyển được khi cuộc thi còn chờ, việc duyệt chỉ mở sau xác minh, xử lý đề xuất trùng và đóng đúng các đơn bị ảnh hưởng. |
-| **3. Phát hành và đánh giá** | Bảo Anh tích hợp release và landing page. Cả nhóm kiểm tra APK cài được trên Android 13, đưa sản phẩm cho ít nhất 5 người ngoài nhóm thao tác trực tiếp, ghi nhận phản hồi và số liệu giám sát. Người phụ trách feature sửa và kiểm chứng phần cải tiến. Bảo Anh tổng hợp báo cáo, poster A0 và các link minh chứng. |
+| **3. Phát hành và đánh giá** | Bảo Anh tích hợp release và landing page. Cả nhóm kiểm tra APK cài được trên Android 13, mời ít nhất 5 người ngoài nhóm thao tác theo [kịch bản pilot](assignment-3-pilot.md) và ghi phản hồi, số liệu giám sát. Người phụ trách feature sửa và kiểm chứng phần cải tiến. Bảo Anh tổng hợp báo cáo, poster A0 và các link minh chứng. |
 
 ## Các issue triển khai
 
