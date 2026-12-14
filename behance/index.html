@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2926">
+  <title>Multition — Mobile UX/UI Case Study</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="figma/multition-logo.svg">
+</head>
+<body>
+  <main class="case-study">
+    <section class="module hero" id="cover">
+      <div class="hero-copy">
+        <div class="wordmark"><img src="figma/multition-logo.svg" alt="" width="58" height="45">Multition</div>
+        <h1>Finding the right team<br>for student competitions.</h1>
+        <p>Discover competitions, see what a team needs, and decide who you want to work with.</p>
+      </div>
+      <div class="hero-phones" aria-label="Multition competition search, Home, and team details">
+        <div class="hero-ring" aria-hidden="true"></div>
+        <div class="phone hero-left"><img src="figma/competitions.png" alt="Competition search with separate Teams and Competitions tabs"></div>
+        <div class="phone hero-right"><img src="figma/team.png" alt="Nova’s team recruitment post"></div>
+        <div class="phone hero-center"><img src="figma/home.png" alt="Multition Home"></div>
+      </div>
+      <div class="hero-footer"><span>Mobile UX/UI case study</span><span>WE connect, YOU collab</span></div>
+    </section>
+
+    <section class="module light" id="research">
+      <div class="section-lead">
+        <div><p class="label">Problem &amp; research</p><h2>How do you choose a teammate you’ve never met?</h2></div>
+        <p>Multition is for high school and university students who are looking for a competition team or recruiting for one. When a post leaves out the role, time commitment or goal, students have little to go on before reaching out.</p>
+      </div>
+      <div class="research-grid">
+        <article class="research-card">
+          <p class="stat">10<span>/17</span></p>
+          <h3>Found recruitment posts unclear</h3>
+          <p>Show the role, skills and weekly time commitment in a consistent format.</p>
+        </article>
+        <article class="research-card">
+          <p class="stat">11<span>/17</span></p>
+          <h3>Wanted evidence in profiles</h3>
+          <p>Pair skills and experience with projects, a portfolio or a CV. Give members control over personal documents.</p>
+        </article>
+        <article class="research-card">
+          <p class="stat">12<span>/17</span></p>
+          <h3>Selected direct conversation or an interview for evaluating candidates</h3>
+          <p>Prototype a chat request so users can clarify expectations before committing to a team.</p>
+        </article>
+      </div>
+      <p class="source-note">Source: Multition online survey, October 2026. 23 total responses, 17 in the detailed section. Responses were self-reported and included academic projects as well as competitions.</p>
+    </section>
+
+    <section class="module mint" id="applicant">
+      <div class="section-lead">
+        <div><p class="label">Applicant journey</p><h2>Find a team and send an application.</h2></div>
+        <p>In this prototype scenario, a student explores competitions, checks whether Nova’s design role fits their skills, and sends an application. Its status stays visible while the team reviews it.</p>
+      </div>
+      <ol class="screen-grid four">
+        <li>
+          <div class="phone"><img src="figma/competition-detail.png" alt="RMIT Hackathon details opened from Home"></div>
+          <h3>Start with a competition</h3><p>Open a featured competition and scroll to the teams recruiting for it.</p>
+        </li>
+        <li>
+          <div class="phone"><img src="figma/team.png" alt="Nova team detail showing its open role, skills and availability"></div>
+          <h3>Inspect the role</h3><p>Check required skills, availability, and what you would contribute.</p>
+        </li>
+        <li>
+          <div class="phone combo">
+            <img src="figma/team.png" alt="">
+            <img class="dialog" src="figma/confirm-application.png" alt="Confirmation dialog for sending an application to Nova">
+          </div>
+          <h3>Confirm the application</h3><p>Review what is shared with the team lead before sending.</p>
+        </li>
+        <li>
+          <div class="phone"><img src="figma/applications.png" alt="My applications showing Nova’s application waiting for a response"></div>
+          <h3>Track the response</h3><p>The application remains pending until the team responds. It can still be withdrawn.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="module light" id="recruiter">
+      <div class="section-lead">
+        <div><p class="label">Team lead journey</p><h2>Fill an open role and confirm the roster.</h2></div>
+        <p>Orbit’s lead publishes a recruitment post, reviews an applicant and confirms the last team member. The competition must be verified before acceptance. Confirmation updates the roster and opens the team chat for the new member.</p>
+      </div>
+      <ol class="screen-grid four">
+        <li>
+          <div class="phone"><img src="figma/post.png" alt="Orbit’s recruitment form"></div>
+          <h3>Define an open role</h3><p>Describe the role, skills and commitment, then preview and publish the post.</p>
+        </li>
+        <li>
+          <div class="phone"><img src="figma/manage.png" alt="Orbit’s team management screen with an entry for reviewing applicants"></div>
+          <h3>Find incoming applications</h3><p>Open the applicant list from the team’s management screen.</p>
+        </li>
+        <li>
+          <div class="phone"><img src="figma/review.png" alt="Applicant review with portfolio evidence and accept or decline actions"></div>
+          <h3>Review and respond</h3><p>Inspect the candidate’s evidence and accept or decline the application.</p>
+        </li>
+        <li>
+          <div class="phone"><img src="figma/confirmed.png" alt="Orbit management screen updated to a full team after confirmation"></div>
+          <h3>See the updated roster</h3><p>Check the confirmed status and open the team chat.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="module supporting" id="supporting">
+      <div class="section-lead">
+        <div><p class="label">Onboarding &amp; profiles</p><h2>Ask for the right details at the right time.</h2></div>
+        <p>Interest selection can be skipped. Member profiles show what someone can contribute, with separate controls for sharing personal documents.</p>
+      </div>
+      <div class="screen-grid four">
+        <figure><div class="phone"><img src="figma/welcome.png" alt="Multition sign-in screen with a Google button"></div><figcaption><h3>Continue with Google</h3><p>New users set up their profile after signing in.</p></figcaption></figure>
+        <figure><div class="phone"><img src="figma/interests.png" alt="Onboarding with selectable competition interests and a skip action"></div><figcaption><h3>Choose interests</h3><p>Pick several fields or continue to profile setup without choosing.</p></figcaption></figure>
+        <figure><div class="phone"><img src="figma/profile.png" alt="Member profile with skills and project evidence"></div><figcaption><h3>Inspect the evidence</h3><p>Read the skills and open the project details from the profile.</p></figcaption></figure>
+        <figure><div class="phone"><img src="figma/privacy.png" alt="Visibility settings for basic profile details and personal documents"></div><figcaption><h3>Set sharing rules</h3><p>Choose when personal documents can be shared.</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="module dark" id="chat">
+      <div class="section-lead">
+        <div><p class="label">Conversation &amp; access</p><h2>Talk before deciding. Coordinate after joining.</h2></div>
+        <p>Chat requests let people decide whether to start a direct conversation. Confirmed members can use the chat for their team.</p>
+      </div>
+      <div class="screen-grid three">
+        <figure><div class="phone"><img src="figma/chat-request.png" alt="Request from an unfamiliar member with ignore, block and accept choices"></div><figcaption><h3>Review a chat request</h3><p>Read the first message and choose whether to accept, ignore or block it.</p></figcaption></figure>
+        <figure><div class="phone"><img src="figma/direct-chat.png" alt="Direct conversation about team availability"></div><figcaption><h3>Discuss the role</h3><p>Talk one-to-one about availability, expectations and responsibilities.</p></figcaption></figure>
+        <figure><div class="phone"><img src="figma/group-chat.png" alt="Nova’s chat screen for confirmed team members"></div><figcaption><h3>Continue in the team chat</h3><p>Coordinate with confirmed members once the team is formed.</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="module light" id="foundations">
+      <div class="section-lead">
+        <div><p class="label">Design system</p><h2>A consistent mobile interface.</h2></div>
+        <p>Inter and the teal palette carry through the app. Clear labels, fixed bottom actions and predictable navigation help users find the next step.</p>
+      </div>
+      <div class="token-grid">
+        <div class="token" style="--swatch:#12263A"><span></span><b>Navy</b><code>#12263A</code></div>
+        <div class="token" style="--swatch:#087E78"><span></span><b>Teal</b><code>#087E78</code></div>
+        <div class="token" style="--swatch:#EAF6F3"><span></span><b>Mint</b><code>#EAF6F3</code></div>
+        <div class="token" style="--swatch:#FAFBFC"><span></span><b>Surface</b><code>#FAFBFC</code></div>
+        <div class="token" style="--swatch:#E3E9ED"><span></span><b>Border</b><code>#E3E9ED</code></div>
+        <div class="token" style="--swatch:#BD4040"><span></span><b>Error</b><code>#BD4040</code></div>
+      </div>
+      <div class="foundations-grid">
+        <div class="design-card">
+          <h3>Typography · Inter</h3>
+          <dl class="type-scale"><div><dt>Page title</dt><dd>22 / 28</dd></div><div><dt>Section heading</dt><dd>18 / 24</dd></div><div><dt>Body</dt><dd>14 / 20</dd></div><div><dt>Caption</dt><dd>12 / 16</dd></div></dl>
+        </div>
+        <div class="design-card">
+          <h3>Layout &amp; spacing</h3>
+          <p>Mobile base frame · <strong>375 × 812 px</strong></p>
+          <div class="space-scale"><span>4</span><span>8</span><span>12</span><span>16</span><span>24</span><span>32</span></div>
+          <p>Spacing in pixels · Corner radii 8 / 12 / 16 / 24</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="module light components-module" id="components">
+      <div class="section-lead">
+        <div><p class="label">Design system</p><h2>Components communicate state.</h2></div>
+        <p>Buttons show when an action is available. Interest chips use fill and border to mark selections. When Google sign-in fails, the screen explains the issue and offers a retry.</p>
+      </div>
+      <div class="component-grid">
+        <figure><figcaption><h3>Buttons</h3><p>Primary · Secondary · Pressed · Disabled</p></figcaption><img src="figma/buttons.png" alt="Figma’s Multition button variants"></figure>
+        <figure><figcaption><h3>Sign-in recovery</h3><p>Google sign-in unavailable · Try again</p></figcaption><img class="component-phone" src="figma/sign-in-error.png" alt="Google sign-in failure screen with a retry button"></figure>
+        <figure><figcaption><h3>Interest chips</h3><p>Unselected · Selected</p></figcaption><img src="figma/chips.png" alt="Figma’s Multition interest chip variants"></figure>
+      </div>
+      <figure class="navigation-example"><figcaption><h3>Navigation &amp; iconography</h3><p>Home, Search, Post, Notifications and Profile use the same icon and label across active states.</p></figcaption><img src="figma/navigation.png" alt="Figma’s Multition bottom navigation and its five active variants"></figure>
+    </section>
+
+    <section class="module closing" id="prototype">
+      <div class="section-lead">
+        <div><p class="label">Interactive prototype</p><h2>Try both sides of team recruitment.</h2></div>
+        <p>Start from a competition as an applicant, review applications as a team lead, or follow a new competition from suggestion to verification. The prototype uses sample data.</p>
+      </div>
+      <div class="prototype-actions">
+        <article><h3>Apply to Nova</h3><p>Open RMIT Hackathon from Home, choose Nova’s post, then apply and check the status.</p><a href="https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41754-2&amp;starting-point-node-id=41754%3A2" target="_blank" rel="noopener">Open applicant flow ↗</a></article>
+        <article><h3>Review Orbit’s applicant</h3><p>Open the applicant list, review Kim Hoàng, and confirm the last team member.</p><a href="https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41755-3172&amp;starting-point-node-id=41755%3A3172" target="_blank" rel="noopener">Open team lead flow ↗</a></article>
+      </div>
+      <div class="credits">
+        <div>
+          <h3>CYBERWARE · Multition</h3>
+          <p>Trần Nhật Bảo Anh · Nguyễn Quốc Trung<br>Trương Hữu Quốc · Trần Nguyễn Kim Hoàng</p>
+        </div>
+        <nav aria-label="Project links">
+          <a href="https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41755-487&amp;starting-point-node-id=41755%3A487" target="_blank" rel="noopener">Google sign-in ↗</a>
+          <a href="https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41756-2426&amp;starting-point-node-id=41756%3A2426" target="_blank" rel="noopener">Chat ↗</a>
+          <a href="https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41755-2601&amp;starting-point-node-id=41755%3A2601" target="_blank" rel="noopener">Suggest a competition ↗</a>
+          <a href="https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=42209-5874&amp;starting-point-node-id=42209%3A5874" target="_blank" rel="noopener">Verify as admin ↗</a>
+          <a href="https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41751-4" target="_blank" rel="noopener">Figma project ↗</a>
+          <a href="https://multition-web.vercel.app/" target="_blank" rel="noopener">Multition website ↗</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="module light iteration" id="iteration">
+      <div class="section-lead">
+        <div><p class="label">Design iteration</p><h2>Give every recruitment post the right competition.</h2></div>
+        <p>The current prototype keeps featured competitions in Home, keyword search in Search, and team recruitment inside posts linked to a specific competition.</p>
+      </div>
+      <article class="iteration-row">
+        <div>
+          <h3>Discover competitions and teams</h3>
+          <p>Home lists featured competitions. Its competition detail leads to recruiting teams. Search keeps the keyword bar visible and lets users switch between teams and verified competitions.</p>
+        </div>
+        <figure><figcaption>Featured on Home</figcaption><div class="phone"><img src="figma/home.png" alt="Home listing featured competitions"></div></figure>
+        <figure><figcaption>Competition details</figcaption><div class="phone"><img src="figma/competition-detail.png" alt="RMIT Hackathon details and recruiting teams"></div></figure>
+        <figure><figcaption>Keyword search</figcaption><div class="phone"><img src="figma/teams.png" alt="Search tab listing recruiting teams"></div></figure>
+      </article>
+      <article class="iteration-row">
+        <div>
+          <h3>Keep applications open during verification</h3>
+          <p>A team lead can suggest a competition while posting a role. Students can open the post and apply while it’s pending. An admin checks and can edit the official details. Team leads can accept applicants after verification.</p>
+        </div>
+        <figure><figcaption>Suggest and recruit</figcaption><div class="phone"><img src="figma/proposal.png" alt="Form to suggest a competition and publish a recruitment post"></div></figure>
+        <figure><figcaption>View a pending post</figcaption><div class="phone"><img src="figma/pending-post.png" alt="Recruitment post labeled as an unverified competition, with an application action"></div></figure>
+        <figure><figcaption>Verify the competition</figcaption><div class="phone"><img src="figma/admin-verify.png" alt="Admin form for editing and verifying the suggested competition"></div></figure>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

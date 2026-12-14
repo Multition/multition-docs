@@ -29,7 +29,7 @@ Một người có thể là trưởng đội ở cuộc thi này và là ứng 
 
 1. Home hiển thị **Cuộc thi nổi bật** trong một danh sách cuộn dọc. Người dùng có thể đổi lĩnh vực ngay trên Home.
 2. Search có hai tab **Đội đang tuyển** và **Cuộc thi**. Người dùng chủ động đổi tab và tìm theo từ khóa. Thanh tìm cố định khi cuộn. Tab **Cuộc thi** chỉ trả kết quả đã xác minh, còn bài tuyển đang mở có thể hiển thị cuộc thi **Chưa xác minh** ngay trên bài.
-3. Chi tiết một cuộc thi hiển thị thời hạn, nguồn chính thức và mục **Các đội thi đang tuyển** của đúng cuộc thi đó. Từ mỗi bài tuyển, người dùng có thể mở chi tiết rồi ứng tuyển. Khi quay lại từ nguồn chính thức, app giữ ngữ cảnh đang xem.
+3. Chi tiết một cuộc thi hiển thị thời hạn, nguồn chính thức và mục **Các đội thi đang tuyển** của đúng cuộc thi đó. Từ mỗi bài tuyển, người dùng có thể mở chi tiết rồi ứng tuyển. Đóng hộp thể lệ hoặc quay về từ nguồn chính thức đều đưa người dùng về ngữ cảnh cuộc thi đang xem.
 4. Bài tuyển cho biết đội tuyển vai trò gì, còn bao nhiêu chỗ, yêu cầu kỹ năng và mức cam kết thời gian để người dùng quyết định ứng tuyển.
 
 ### Đăng, sửa và đóng bài tuyển
@@ -56,7 +56,7 @@ Chi tiết về khóa chống trùng URL, xác minh, quyền và xử lý đồn
 
 1. Ứng viên mở bài, có thể viết một lời nhắn ngắn và chọn có chia sẻ CV hay không. App cho xem lại thông tin trước khi gửi. Trao đổi 1–1 là bước tùy chọn trước khi nộp.
 2. Mỗi người nộp **một đơn cho mỗi bài tuyển**. Có thể ứng tuyển nhiều bài trong cùng một cuộc thi khi chưa gia nhập đội. Giới hạn một đơn cho mỗi bài vẫn áp dụng sau khi rút hoặc bị từ chối.
-3. Khi nộp thành công, app xác nhận và cho chọn **Về Home** hoặc **Xem đơn đã ứng tuyển**. Người dùng xem trạng thái tại danh sách đơn của mình và có thể rút đơn đang chờ.
+3. Khi nộp thành công, app xác nhận và cho chọn **Về Trang chủ** hoặc **Xem ứng tuyển của tôi**, kể cả khi cuộc thi đang chờ xác minh. Mục **Ứng tuyển của tôi** hiển thị đơn vừa gửi, trạng thái hiện tại và thao tác rút đơn khi đơn còn chờ.
 
 ### Duyệt đơn và xác nhận thành viên
 

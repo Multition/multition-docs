@@ -17,6 +17,10 @@
 | GitHub Project | [Multition · MVP Development](https://github.com/orgs/Multition/projects/3) |
 | Research evidence | [Kết quả khảo sát tìm kiếm đồng đội](https://docs.google.com/spreadsheets/d/1psu8uWvu9DSsDXeeGCLJ9KWcaDzIQKc1x70J1XTbzUg/edit?usp=sharing) |
 
+## Thiết kế và bản giới thiệu
+
+[Figma prototype](https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41751-4) · [Behance case study](https://www.behance.net/gallery/258713943/Multition-Mobile-UIUX-case-study) · [Landing page trên Vercel](https://multition-web.vercel.app/) · [Nguồn case study và ảnh xuất](behance/PUBLISH.md)
+
 ## Phạm vi MVP Assignment 3
 
 - Đăng nhập Google và xây hồ sơ kỹ năng, lịch rảnh, mục tiêu và bằng chứng năng lực.
