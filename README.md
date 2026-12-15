@@ -41,3 +41,4 @@
 | Backend và contract | [NestJS API](https://github.com/Multition/multition-api) · [Hợp đồng API](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) · [OpenAPI YAML](https://github.com/Multition/multition-api/blob/main/openapi/mvp-v1.yaml) |
 | Dữ liệu | [EERD Draw.io](architecture/eerd_v0.drawio.xml) · [Hướng dẫn EERD](architecture/eerd-drawing-guide.md) · [Prisma schema](https://github.com/Multition/multition-api/blob/main/prisma/schema.prisma) |
 | Hạ tầng và phát hành | [Docker Compose local](https://github.com/Multition/multition-infra/blob/main/compose.dev.yaml) · [Kế hoạch CI/CD và pilot](architecture/assignment-3.md#cicd-và-kiểm-chứng-phát-hành) |
+| Đánh giá với người dùng | [Kịch bản pilot trên APK](development/assignment-3-pilot.md) · [Bảng ghi kết quả](development/assignment-3-pilot-results.csv) |
