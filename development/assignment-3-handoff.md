@@ -10,24 +10,24 @@ Mở cả workspace từ `multition-infra/Multition.code-workspace` hoặc mở 
 | --- | --- |
 | Đề bài, tiêu chí và sản phẩm nộp | [Đề Assignment 3](../assignment-3.md) |
 | Luồng sản phẩm, quyền và stack | [Đặc tả MVP và kiến trúc](../architecture/assignment-3.md) |
-| Method, payload, response, mã lỗi | `multition-api/openapi/mvp-v1.yaml`. Xem hành vi giao dịch, retry và ca nghiệm thu ở file `MVP-CONTRACT.md` cùng thư mục. |
-| Kiểu dữ liệu mobile | `multition-mobile/src/types/generated/mvp-v1.d.ts`, sinh từ YAML. |
+| Method, payload, response, mã lỗi | [OpenAPI MVP](https://github.com/Multition/multition-api/blob/main/openapi/mvp-v1.yaml) · [Quyền, giao dịch, retry và ca nghiệm thu](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) |
+| Kiểu dữ liệu mobile | [Kiểu MVP cho UI và dữ liệu mock](https://github.com/Multition/multition-mobile/blob/main/src/types/generated/mvp-v1.d.ts) · [Kiểu API runtime](https://github.com/Multition/multition-mobile/blob/main/src/types/generated/core-api.d.ts) |
 | Cơ sở dữ liệu | [EERD chỉnh sửa được](../architecture/eerd_v0.drawio.xml) và [hướng dẫn ánh xạ PostgreSQL](../architecture/eerd-drawing-guide.md) |
 | Giao diện và điều hướng | [Figma prototype](https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41751-4) |
 
 Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho quyền và chuyển trạng thái, Figma cho giao diện. Nếu các nguồn lệch nhau, ghi ví dụ cụ thể vào issue để Bảo Anh chốt cùng người phụ trách trước khi sửa contract. Bản tài liệu, ảnh và Behance của Assignment 1–2 ghi lại các giai đoạn trước.
 
-## Trạng thái local
+## Nền triển khai trên `main`
 
 | Repo | Nền hiện có | Việc triển khai tiếp theo |
 | --- | --- | --- |
-| `multition-mobile` | Expo Router, bootstrap screen, API health helper, kiểu nghiệp vụ từ OpenAPI và cấu hình EAS APK. | UI, ViewModel, phiên đăng nhập và nối API nghiệp vụ. |
-| `multition-api` | NestJS modular monolith, health/readiness, Swagger runtime và contract thiết kế MVP riêng. Prisma có generator và datasource. | Models, migrations, seed, xác thực và các module `/v1`. |
-| `multition-infra` | Docker Compose cho PostgreSQL local, profile chạy API, script clone và cấu hình workspace. | Hạ tầng phát hành, cấu hình cloud và CI/CD do Bảo Anh phụ trách. |
-| `multition-web` | Landing page React/Vite song ngữ với ảnh prototype. | Bảo Anh cập nhật ảnh app thật, link APK, hướng dẫn cài đặt và phản hồi cho release. |
+| `multition-mobile` | Expo Router, đăng nhập Google qua Supabase, Sentry, cấu hình EAS APK và types của MVP lẫn API runtime. | Ghép luồng đăng nhập vào Home/Search, cập nhật nhánh Apply rồi kiểm thử Android với API thật. [Home/Search #16](https://github.com/Multition/multition-mobile/pull/16) · [Apply #17](https://github.com/Multition/multition-mobile/pull/17) |
+| `multition-api` | Prisma schema, migrations và seed. NestJS có xác thực Supabase, `GET /v1/me`, chuẩn lỗi `/v1`, guard hồ sơ, helper cursor và `Idempotency-Key`. [Hướng dẫn dùng chung](https://github.com/Multition/multition-api/blob/main/README.md) | Bàn giao bốn endpoint đọc cuộc thi/bài tuyển, sau đó bổ sung các module hồ sơ/CV, tuyển đội, ứng tuyển và chat/thông báo. [Issue Discovery](https://github.com/Multition/multition-api/issues/6) |
+| `multition-infra` | Docker Compose, script clone, cấu hình workspace và hướng dẫn AWS/R2. | Bàn giao môi trường dev/test với tài khoản ứng viên, trưởng đội và admin, cùng kịch bản seed dùng đúng Supabase `sub`. [Issue môi trường dev](https://github.com/Multition/multition-infra/issues/2) |
+| `multition-web` | Landing page React/Vite song ngữ và cấu hình Cloudflare Workers. | Bảo Anh cập nhật ảnh app thật, link APK, hướng dẫn cài đặt và phản hồi cho release. [Issue landing page](https://github.com/Multition/multition-web/issues/3) |
 | `multition-docs` | Đề bài, kiến trúc, hướng dẫn, EERD và minh chứng thiết kế. | Ghi bằng chứng triển khai, đánh giá và cải tiến theo từng mốc. |
 
-`openapi/openapi.json` và `core-api.d.ts` mô tả API đang chạy. `mvp-v1.yaml` và `mvp-v1.d.ts` là phần nhóm sẽ hiện thực.
+`openapi/openapi.json` và `core-api.d.ts` mô tả các endpoint đã có trong code, gồm `/health`, `/ready` và `/v1/me`. Dùng `mvp-v1.yaml` và `mvp-v1.d.ts` để triển khai các endpoint nghiệp vụ. Đối chiếu revision của API khi kiểm thử trên môi trường tích hợp.
 
 ## Phân công
 
@@ -50,7 +50,7 @@ Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho q
 
 | Issue | Ai làm, repo nào | Bắt đầu và bàn giao |
 | --- | --- | --- |
-| Schema và dữ liệu demo cho luồng khám phá | **Quốc** · `multition-api` | Từ EERD, mở PR đầu với các quan hệ hồ sơ, cuộc thi, đội và bài tuyển cần cho luồng đọc. Bàn giao migration chạy được trên PostgreSQL trống, seed có ID ổn định và cách chạy seed. |
+| Schema và dữ liệu demo cho luồng khám phá | **Quốc** · `multition-api` | Schema và seed đã có trên `main`. Dùng ID demo và các ca nghiệm thu để kiểm tra API. [Hướng dẫn seed](https://github.com/Multition/multition-api/blob/main/prisma/SEED.md) |
 | API đọc cuộc thi và bài tuyển | **Hoàng** · `multition-api` | Đọc OpenAPI cho `GET /v1/competitions`, chi tiết cuộc thi, `GET /v1/recruitment-posts` và chi tiết bài. Có thể viết DTO và test song song với schema. Bàn giao dữ liệu live và các test lọc theo ID cuộc thi, tìm theo `q` và hiển thị theo trạng thái xác minh. |
 | Home, Search và chi tiết bài tuyển | **Trung** · `multition-mobile` | Mở PR từ Figma với DTO mock dùng kiểu sinh sẵn. Demo **Home → cuộc thi → đội đang tuyển → bài tuyển** và Search hai tab. Nối API thật khi Hoàng bàn giao, xử lý loading, rỗng, lỗi và retry trong ViewModel. |
 | Đăng nhập và môi trường tích hợp | **Bảo Anh** · `multition-mobile`, `multition-api`, `multition-infra` | Bàn giao OAuth callback/session cho mobile, định danh người gọi và quyền admin cho backend, bộ tài khoản dev/test và cấu hình local. Các bạn chạy mock UI hoặc test riêng khi phần này đang làm. |
@@ -60,7 +60,7 @@ Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho q
 | Chat đội, chat 1–1 và thông báo | **Quốc** · API, **Trung** · mobile | Dùng quyền membership của luồng duyệt. Chat REST tải định kỳ khi hội thoại đang mở. Bàn giao quyền đọc/gửi, chống lặp tin hoặc thông báo và điều hướng từ thông báo. |
 | Phát hành, kiểm thử thực tế và báo cáo | **Bảo Anh** chủ trì, cả nhóm tham gia | Dùng APK có version xác định, API HTTPS và landing page công khai. Lưu minh chứng người dùng thực tế, số liệu giám sát và ít nhất một cải tiến đã kiểm chứng khi khả thi. |
 
-Ba issue đầu là phần Quốc, Hoàng và Trung có thể mở ngay sau khi nhận workspace. Ghép chúng khi Prisma và seed ổn định, API trả đúng payload và mobile hiển thị được dữ liệu thật. Với issue qua nhiều repo, tạo issue riêng theo phần việc của mỗi người và liên kết vào cùng mốc trên GitHub Project.
+Hoàng bàn giao API Discovery với dữ liệu seed. Trung ghép Home/Search với OAuth và Sentry trước, sau đó cập nhật nhánh Apply dựa trên Home/Search và kiểm tra luồng với API thật. Quốc có thể làm song song phần chat và thông báo trên nền Prisma và các helper dùng chung. Liên kết issue và PR phụ thuộc trong GitHub Project.
 
 ## Quy tắc cần giữ khi hiện thực
 
@@ -84,22 +84,22 @@ Thành viên có thể gửi đúng prompt dưới đây sau khi mở workspace.
 ```text
 Tôi là Nguyễn Quốc Trung, phụ trách mobile Multition. Hãy đọc
 multition-mobile/AGENTS.md và multition-docs/development/assignment-3-handoff.md,
-đối chiếu Figma và API types MVP. Giúp tôi làm issue đầu: Home, Search theo
-từ khóa và chi tiết cuộc thi tới bài tuyển, trong multition-mobile. Giữ Expo Router
-và MVVM theo feature. Dùng dữ liệu mẫu typed khi API chưa chạy, rồi nối API thật
-theo endpoint đã bàn giao. Trước khi sửa, cho tôi biết file dự kiến đổi và
-cách kiểm thử. Khi xong, ghi kết quả typecheck, lint và ca thao tác trên app.
+đối chiếu Figma và API types MVP. Giúp tôi tích hợp PR mobile #16 rồi cập nhật
+PR mobile #17 dựa trên Home/Search. Giữ AuthProvider, Sentry, Expo Router và
+MVVM theo feature. Dùng mock để test UI và chuyển sang API đã bàn giao để test
+phiên đăng nhập, các trạng thái lỗi và gửi lại khi mất mạng. Ghi kết quả
+typecheck, lint, test contract và các ca thao tác trên Android.
 ```
 
 ### Quốc · Database và backend chat/thông báo
 
 ```text
 Tôi là Trương Hữu Quốc, phụ trách Prisma/PostgreSQL và backend chat/thông báo.
-Hãy đọc multition-api/AGENTS.md, bản bàn giao và EERD trước. Giúp tôi làm issue
-đầu: schema, migration và seed cho luồng đọc hồ sơ, cuộc thi, đội và bài tuyển.
-Đối chiếu khóa và ràng buộc với OpenAPI và các ca nghiệm thu. Làm trong
-multition-api, ghi rõ cách dựng DB trống và ID demo để Hoàng dùng. Phối hợp
-với Hoàng trên migration và nguồn sự kiện. Chat và thông báo là issue tiếp theo.
+Hãy đọc multition-api/AGENTS.md, README và bảng ánh xạ EERD. Giúp tôi làm
+multition-api#2 và #3 cho chat 1–1, chat đội và thông báo. Dùng các helper
+cursor và Idempotency-Key đã có. Kiểm tra quyền hội thoại ở từng thao tác,
+ghi thông báo cùng giao dịch và test gửi lại khi mất mạng. Phối hợp với
+Hoàng về sự kiện ứng tuyển, thành viên và xác minh cuộc thi.
 ```
 
 ### Hoàng · Backend nghiệp vụ chính
@@ -107,11 +107,11 @@ với Hoàng trên migration và nguồn sự kiện. Chat và thông báo là i
 ```text
 Tôi là Trần Nguyễn Kim Hoàng, phụ trách backend nghiệp vụ trong multition-api.
 Hãy đọc AGENTS.md của repo, bản bàn giao và openapi/mvp-v1.yaml cùng
-MVP-CONTRACT.md. Giúp tôi làm issue đầu: endpoint đọc cuộc thi và bài tuyển
-cho Home/Search/chi tiết. Làm trong NestJS modular monolith, dùng Prisma model và
-seed do Quốc bàn giao. Viết kiểm thử cho trạng thái xác minh, từ khóa và ID
-cuộc thi. Báo dependency API auth hoặc schema còn thiếu, rồi làm phần có thể
-kiểm chứng. Khi xong, ghi payload mẫu, mã lỗi và kết quả test để Trung nối API.
+MVP-CONTRACT.md. Giúp tôi bàn giao multition-api#6 cho Home/Search/chi tiết.
+Dùng Prisma và seed của Quốc, guard hồ sơ và helper cursor đã có. Kiểm thử
+trạng thái xác minh, từ khóa, phân trang và ID cuộc thi. Ghi payload mẫu,
+mã lỗi và kết quả test để Trung nối API. Dùng GET /v1/me hiện có khi bổ sung
+PUT /v1/me/profile trong multition-api#9.
 ```
 
 ### Bảo Anh · Tích hợp và phát hành
