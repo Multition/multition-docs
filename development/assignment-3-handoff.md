@@ -17,17 +17,23 @@ Mở cả workspace từ `multition-infra/Multition.code-workspace` hoặc mở 
 
 Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho quyền và chuyển trạng thái, Figma cho giao diện. Nếu các nguồn lệch nhau, ghi ví dụ cụ thể vào issue để Bảo Anh chốt cùng người phụ trách trước khi sửa contract. Bản tài liệu, ảnh và Behance của Assignment 1–2 ghi lại các giai đoạn trước.
 
-## Nền triển khai trên `main`
+## Codebase Assignment 3
 
-| Repo | Nền hiện có | Việc triển khai tiếp theo |
+| Repo | Phần đã tích hợp | Tiêu chí bàn giao codebase |
 | --- | --- | --- |
-| `multition-mobile` | Expo Router, đăng nhập Google qua Supabase, Sentry, cấu hình EAS APK và types của MVP lẫn API runtime. | Ghép luồng đăng nhập vào Home/Search, cập nhật nhánh Apply rồi kiểm thử Android với API thật. [Home/Search #16](https://github.com/Multition/multition-mobile/pull/16) · [Apply #17](https://github.com/Multition/multition-mobile/pull/17) |
-| `multition-api` | Prisma schema, migrations và seed. NestJS có xác thực Supabase, `GET /v1/me`, chuẩn lỗi `/v1`, guard hồ sơ, helper cursor và `Idempotency-Key`. [Hướng dẫn dùng chung](https://github.com/Multition/multition-api/blob/main/README.md) | Bàn giao bốn endpoint đọc cuộc thi/bài tuyển, sau đó bổ sung các module hồ sơ/CV, tuyển đội, ứng tuyển và chat/thông báo. [Issue Discovery](https://github.com/Multition/multition-api/issues/6) |
-| `multition-infra` | Docker Compose, script clone, cấu hình workspace và hướng dẫn AWS/R2. | Bàn giao môi trường dev/test với tài khoản ứng viên, trưởng đội và admin, cùng kịch bản seed dùng đúng Supabase `sub`. [Issue môi trường dev](https://github.com/Multition/multition-infra/issues/2) |
-| `multition-web` | Landing page React/Vite song ngữ và cấu hình Cloudflare Workers. | Bảo Anh cập nhật ảnh app thật, link APK, hướng dẫn cài đặt và phản hồi cho release. [Issue landing page](https://github.com/Multition/multition-web/issues/3) |
-| `multition-docs` | Đề bài, kiến trúc, hướng dẫn, EERD và minh chứng thiết kế. | Ghi bằng chứng triển khai, đánh giá và cải tiến theo từng mốc. |
+| `multition-mobile` | Đăng nhập Google, onboarding, hồ sơ/CV, Home/Search, đăng tuyển, xét đơn, quản lý đội, chat, thông báo và quản trị cuộc thi. | Typecheck, lint, test contract và sinh bundle Android. [Hồ sơ/CV #26](https://github.com/Multition/multition-mobile/pull/26) · [Quản trị #27](https://github.com/Multition/multition-mobile/pull/27) |
+| `multition-api` | NestJS có đủ 38 thao tác MVP, xác thực Supabase, lưu CV riêng tư, cùng Prisma schema, migrations và seed. | Migrate trên database trống, kiểm tra drift, seed, OpenAPI, test, kiểm thử đồng thời và build. [Hướng dẫn API](https://github.com/Multition/multition-api/blob/main/README.md) · [Hồ sơ/CV #26](https://github.com/Multition/multition-api/pull/26) |
+| `multition-infra` | Compose cho PostgreSQL và API local, script clone, cấu hình workspace và hướng dẫn AWS/R2. | Compose nhận cấu hình Supabase và cấu hình R2 tùy chọn để thử luồng CV. [Developer Onboarding](onboarding.md) |
+| `multition-web` | Landing page React/Vite song ngữ và cấu hình Cloudflare Workers. | Lint, typecheck và build. [Issue landing page phát hành](https://github.com/Multition/multition-web/issues/3) |
+| `multition-docs` | Đề bài, kiến trúc, EERD, luồng nghiệp vụ, hướng dẫn và minh chứng thiết kế. | Handoff dẫn đến source hiện tại và tiêu chí nghiệm thu. [Kiến trúc và luồng MVP](../architecture/assignment-3.md) |
 
-`openapi/openapi.json` và `core-api.d.ts` mô tả các endpoint đã có trong code, gồm `/health`, `/ready` và `/v1/me`. Dùng `mvp-v1.yaml` và `mvp-v1.d.ts` để triển khai các endpoint nghiệp vụ. Đối chiếu revision của API khi kiểm thử trên môi trường tích hợp.
+`openapi/openapi.json` là Swagger sinh từ NestJS. Mobile lưu `core-api.d.ts` cho API runtime và `mvp-v1.d.ts` cho hợp đồng nghiệp vụ. Khi ghép thay đổi liên repo, so hai tệp với thư mục `openapi/generated/` trong revision API dùng để kiểm thử.
+
+### Kết quả nghiệm thu local
+
+- PostgreSQL 18 áp dụng đủ hai migration trên database trống, kiểm tra schema đạt và hai lần seed cho cùng số bản ghi. API qua 862 ca tự động và 5 ca kiểm thử đồng thời.
+- Mobile đạt typecheck, lint và 30 ca kiểm thử contract. Export bundle Android và build landing page đều thành công.
+- Client mobile chạy qua HTTP với NestJS và PostgreSQL local. Các ca đi qua tạo hồ sơ, đăng tuyển kèm đề xuất, gửi đơn với CV, xác minh, duyệt vào đội, chat và thông báo. Dùng JWT ký bằng khóa thử và kho CV mô phỏng để kiểm tra local. Kiểm chứng Google OAuth và R2 thật thuộc mốc phát hành.
 
 ## Phân công
 
@@ -43,7 +49,7 @@ Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho q
 | Mốc | Công việc và tiêu chí nghiệm thu |
 | --- | --- |
 | **1. Khám phá** | Quốc chuẩn bị migration và seed cho cuộc thi, đội và bài tuyển. Hoàng hiện thực API đọc. Trung dùng kiểu DTO từ OpenAPI để làm UI với dữ liệu mẫu trong lúc chờ API rồi chuyển sang API chạy thực. Demo được **Home → chi tiết cuộc thi → bài tuyển**. Home, Search và form đăng dùng cùng ID cho mỗi kỳ thi. |
-| **2. Nghiệp vụ MVP** | Hoàn thành **đăng tuyển → gửi đơn → duyệt → vào đội → chat nhóm**, kèm đề xuất và xử lý cuộc thi, hồ sơ/CV, chat 1–1 và thông báo. Kiểm tra riêng ứng tuyển được khi cuộc thi còn chờ, việc duyệt chỉ mở sau xác minh, xử lý đề xuất trùng và đóng đúng các đơn bị ảnh hưởng. |
+| **2. Codebase MVP** | Chạy client mobile qua NestJS và PostgreSQL local cho **đăng tuyển → gửi đơn → xác minh cuộc thi → duyệt → vào đội → chat nhóm**. Kiểm tra thêm hồ sơ/CV, chat 1–1, thông báo, quyền truy cập và retry. Chốt revision API và mobile sau khi kiểm thử. |
 | **3. Phát hành và đánh giá** | Bảo Anh tích hợp release và landing page. Cả nhóm kiểm tra APK cài được trên Android 13, mời ít nhất 5 người ngoài nhóm thao tác theo [kịch bản pilot](assignment-3-pilot.md) và ghi phản hồi, số liệu giám sát. Người phụ trách feature sửa và kiểm chứng phần cải tiến. Bảo Anh tổng hợp báo cáo, poster A0 và các link minh chứng. |
 
 ## Các issue triển khai
@@ -60,7 +66,7 @@ Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho q
 | Chat đội, chat 1–1 và thông báo | **Quốc** · API, **Trung** · mobile | Dùng quyền membership của luồng duyệt. Chat REST tải định kỳ khi hội thoại đang mở. Bàn giao quyền đọc/gửi, chống lặp tin hoặc thông báo và điều hướng từ thông báo. |
 | Phát hành, kiểm thử thực tế và báo cáo | **Bảo Anh** chủ trì, cả nhóm tham gia | Dùng APK có version xác định, API HTTPS và landing page công khai. Lưu minh chứng người dùng thực tế, số liệu giám sát và ít nhất một cải tiến đã kiểm chứng khi khả thi. |
 
-Hoàng bàn giao API Discovery với dữ liệu seed. Trung ghép Home/Search với OAuth và Sentry trước, sau đó cập nhật nhánh Apply dựa trên Home/Search và kiểm tra luồng với API thật. Quốc có thể làm song song phần chat và thông báo trên nền Prisma và các helper dùng chung. Liên kết issue và PR phụ thuộc trong GitHub Project.
+Khi xử lý lỗi tích hợp, gắn issue với repo và revision đã kiểm tra. Với luồng qua nhiều repo, liên kết các issue phụ thuộc trong GitHub Project.
 
 ## Quy tắc cần giữ khi hiện thực
 
@@ -84,11 +90,9 @@ Thành viên có thể gửi đúng prompt dưới đây sau khi mở workspace.
 ```text
 Tôi là Nguyễn Quốc Trung, phụ trách mobile Multition. Hãy đọc
 multition-mobile/AGENTS.md và multition-docs/development/assignment-3-handoff.md,
-đối chiếu Figma và API types MVP. Giúp tôi tích hợp PR mobile #16 rồi cập nhật
-PR mobile #17 dựa trên Home/Search. Giữ AuthProvider, Sentry, Expo Router và
-MVVM theo feature. Dùng mock để test UI và chuyển sang API đã bàn giao để test
-phiên đăng nhập, các trạng thái lỗi và gửi lại khi mất mạng. Ghi kết quả
-typecheck, lint, test contract và các ca thao tác trên Android.
+rồi đối chiếu issue với Figma và API types MVP đã tích hợp trên main.
+Kiểm tra thay đổi trên Expo Router và ViewModel tương ứng. Ghi chế độ mock hoặc
+API trong từng ca cùng kết quả typecheck, lint, test contract và thao tác Android.
 ```
 
 ### Quốc · Database và backend chat/thông báo
@@ -133,4 +137,4 @@ minh chứng môn học. Giữ cấu hình thật trong secret store của môi 
 
 ## Công bố bộ bàn giao
 
-Bảo Anh rà thay đổi theo từng repo trước khi đưa lên GitHub, vì working tree local còn chứa sửa đổi từ các giai đoạn trước. Đưa lên theo cặp contract API và snapshot mobile khớp nhau, cùng bản phân công và hai tệp `AGENTS.md`. Sau khi công bố, gửi link mục **Assignment 3** trong README `multition-docs` và các issue đã giao. Source LaTeX Assignment 1 trong thư mục local `multition-report` là hồ sơ của giai đoạn trước.
+Bảo Anh đối chiếu commit API, snapshot mobile và kết quả kiểm thử local. Dùng mục **Assignment 3** trong README và GitHub Project để nhóm mở cùng bộ tài liệu.

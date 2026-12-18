@@ -195,7 +195,7 @@ Chuỗi triển khai quan trọng nhất là **đăng nhập → xem cuộc thi 
 
 ## Trạng thái bàn giao
 
-Workspace hiện có scaffold NestJS/OpenAPI, CI, build React/Vite và cấu hình EAS. Các luồng nghiệp vụ, dịch vụ Supabase, R2 và môi trường AWS được tích hợp theo các mốc bàn giao. Landing page Assignment 3 đã phát hành trên Cloudflare. Bản Vercel là trang tham chiếu Assignment 2. [Landing page Assignment 3](https://multition-web.trannhatbaoanhtnba.workers.dev/) · [Landing page Assignment 2](https://multition-web.vercel.app/)
+API NestJS và mobile đã tích hợp các luồng MVP. Mốc codebase kiểm tra migrations và seed trên PostgreSQL mới, đối chiếu hai snapshot OpenAPI, chạy test và kiểm thử nghiệp vụ qua HTTP local. Sau mốc này, nhóm triển khai API HTTPS và kiểm chứng Google OAuth, R2 và Sentry trên bản Android phát hành. Landing page Assignment 3 đang chạy trên Cloudflare. Bản Vercel là trang tham chiếu Assignment 2. [Landing page Assignment 3](https://multition-web.trannhatbaoanhtnba.workers.dev/) · [Landing page Assignment 2](https://multition-web.vercel.app/)
 
 Nhóm triển khai theo [phân công và mốc tích hợp](../development/assignment-3-handoff.md). Đối chiếu luồng với [API contract](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) và [EERD](eerd_v0.drawio.xml) trước khi mở pull request.
 
