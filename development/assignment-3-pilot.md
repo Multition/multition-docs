@@ -4,8 +4,8 @@ Quan sát học sinh hoặc sinh viên tự tìm đội, gửi đơn và tham gi
 
 ## Chuẩn bị
 
-- Tải bản Android `0.1.1` từ GitHub Release và dùng tài khoản Google riêng cho mỗi người thử. [Tải APK](https://github.com/Multition/multition-mobile/releases/download/v0.1.1/Multition-0.1.1-android.apk) · [Hướng dẫn cài](https://multition-web.trannhatbaoanhtnba.workers.dev/#download)
-- Trên Trang chủ, mở **Multition Campus Case Challenge (Pilot)**, chọn bài **Thành viên phân tích case** của **Multition Case Team · Pilot**. Bài tuyển mẫu mở năm suất lúc bắt đầu. Bảo Anh giữ vai trò trưởng đội để tiếp nhận và duyệt đơn.
+- Tải bản Android `0.1.2` từ GitHub Release và dùng tài khoản Google riêng cho mỗi người thử. [Tải APK](https://github.com/Multition/multition-mobile/releases/download/v0.1.2/Multition-0.1.2-android.apk) · [Hướng dẫn cài](https://multition-web.trannhatbaoanhtnba.workers.dev/#download)
+- Trong **Tìm kiếm → Cuộc thi**, tìm **Multition Campus Case Challenge (Pilot)** và chọn bài **Thành viên phân tích case** của **Multition Case Team · Pilot**. Bài tuyển mẫu mở năm suất lúc bắt đầu. Bảo Anh giữ vai trò trưởng đội để tiếp nhận và duyệt đơn.
 - Kiểm tra link tải, cài APK trên Android 13, đăng nhập và gọi API HTTPS bằng mạng ngoài. Ghi version, versionCode, commit API và khoảng thời gian pilot.
 - Nếu cần chạy lại hoặc cho người thử thao tác với vai trò trưởng đội, chuẩn bị dữ liệu riêng để tránh thay đổi kết quả của lượt trước.
 - Dùng tài khoản và tệp CV thử. Xin phép riêng trước khi chụp ảnh, ghi âm hoặc quay màn hình. Lưu kết quả theo mã tham gia và loại bỏ dữ liệu cá nhân trước khi chia sẻ.
