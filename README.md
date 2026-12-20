@@ -41,4 +41,15 @@
 | Backend và contract | [NestJS API](https://github.com/Multition/multition-api) · [Hợp đồng API](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) · [OpenAPI YAML](https://github.com/Multition/multition-api/blob/main/openapi/mvp-v1.yaml) |
 | Dữ liệu | [EERD Draw.io](architecture/eerd_v0.drawio.xml) · [Hướng dẫn EERD](architecture/eerd-drawing-guide.md) · [Prisma schema](https://github.com/Multition/multition-api/blob/main/prisma/schema.prisma) |
 | Hạ tầng và phát hành | [Docker Compose local](https://github.com/Multition/multition-infra/blob/main/compose.dev.yaml) · [Kế hoạch CI/CD và pilot](architecture/assignment-3.md#cicd-và-kiểm-chứng-phát-hành) |
+
+### Phát hành và minh chứng
+
+| Nội dung | Liên kết |
+| --- | --- |
+| Android 0.1.2 | [Tải APK](https://github.com/Multition/multition-mobile/releases/download/v0.1.2/Multition-0.1.2-android.apk) · [Bản phát hành và commit](https://github.com/Multition/multition-mobile/releases/tag/v0.1.2) |
+| Giới thiệu sản phẩm | [Landing page và hướng dẫn cài](https://multition-web.trannhatbaoanhtnba.workers.dev/#download) · [Poster Multition A0](reports/Multition_Poster_A0.pdf) |
+| Thiết kế Assignment 2 | [File Figma](https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41751-4) · [Prototype tương tác](https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41754-2&starting-point-node-id=41754%3A2) · [Behance](https://www.behance.net/gallery/258713943/Multition-Mobile-UIUX-case-study) |
+| Kiểm thử và triển khai | [CI mobile](https://github.com/Multition/multition-mobile/actions/runs/50512371090) · [CI/CD backend](https://github.com/Multition/multition-api/actions/runs/50512584545) · [CI landing page](https://github.com/Multition/multition-web/actions/runs/50516934970) · [Swagger production](https://multition-api.brainstorm-challenge.id.vn/api-docs) |
 | Đánh giá với người dùng | [Kịch bản pilot trên APK](development/assignment-3-pilot.md) · [Bảng ghi kết quả](development/assignment-3-pilot-results.csv) |
+| Giám sát | [Tích hợp Sentry](https://github.com/Multition/multition-mobile/blob/v0.1.2/src/lib/monitoring.ts) · [Hồ sơ thu thập minh chứng](https://github.com/Multition/multition-infra/issues/4) |
+| Khai báo hỗ trợ AI | [Mobile](https://github.com/Multition/multition-mobile/blob/v0.1.2/AI_ASSISTANCE.md) · [Backend](https://github.com/Multition/multition-api/blob/main/AI_ASSISTANCE.md) · [Web](https://github.com/Multition/multition-web/blob/main/AI_ASSISTANCE.md) · [Hạ tầng](https://github.com/Multition/multition-infra/blob/main/AI_ASSISTANCE.md) |
