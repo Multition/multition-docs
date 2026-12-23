@@ -55,7 +55,7 @@ Chi tiết về khóa chống trùng URL, xác minh, quyền và xử lý đồn
 ### Nộp và theo dõi đơn
 
 1. Ứng viên mở bài, có thể viết một lời nhắn ngắn và chọn có chia sẻ CV hay không. App cho xem lại thông tin trước khi gửi. Trao đổi 1–1 là bước tùy chọn trước khi nộp.
-2. Mỗi người nộp **một đơn cho mỗi bài tuyển**. Có thể ứng tuyển nhiều bài trong cùng một cuộc thi khi chưa gia nhập đội. Giới hạn một đơn cho mỗi bài vẫn áp dụng sau khi rút hoặc bị từ chối.
+2. Mỗi người có tối đa một đơn đang chờ cho mỗi bài tuyển. Khi tư cách thành viên kết thúc, người đó có thể nộp đơn mới vào bài còn nhận đơn. Đơn cũ vẫn nằm trong lịch sử. Đơn đã rút hoặc bị từ chối vẫn chặn nộp lại vào cùng bài.
 3. Khi nộp thành công, app xác nhận và cho chọn **Về Trang chủ** hoặc **Xem ứng tuyển của tôi**, kể cả khi cuộc thi đang chờ xác minh. Mục **Ứng tuyển của tôi** hiển thị đơn vừa gửi, trạng thái hiện tại và thao tác rút đơn khi đơn còn chờ.
 
 ### Duyệt đơn và xác nhận thành viên
@@ -76,7 +76,7 @@ Chi tiết về khóa chống trùng URL, xác minh, quyền và xử lý đồn
 
 - **Chat 1–1.** Từ hồ sơ hoặc bài tuyển, người dùng có thể gửi yêu cầu trò chuyện. Người nhận có thể chấp nhận, bỏ qua hoặc chặn. Chấp nhận yêu cầu cấp quyền nhắn tin riêng.
 - **Chat nhóm.** Mỗi đội có một hội thoại văn bản. Thành viên hiện tại xem lịch sử và gửi tin. Backend kiểm tra tư cách thành viên mỗi khi đọc hoặc gửi.
-- **Thông báo.** Theo dõi đơn mới, kết quả xét đơn, kết quả xác minh cuộc thi, yêu cầu trò chuyện và tin nhắn. Khi mở thông báo, app lấy trạng thái hiện tại của bài tuyển, đơn hoặc hội thoại tương ứng.
+- **Thông báo.** Theo dõi đơn mới, kết quả xét đơn, kết quả xác minh cuộc thi và yêu cầu trò chuyện đến. Tin nhắn thường xuất hiện trong mục Tin nhắn. Số chưa đọc ở Trang chủ tính mỗi hội thoại và mỗi yêu cầu đến một lần. Vuốt trái để xóa thông báo khỏi danh sách cá nhân.
 
 ## Trạng thái và quyền dữ liệu
 
@@ -176,7 +176,7 @@ Khi người dùng đổi từ khóa, ViewModel tải lại trang đầu cho tab
 | Tài khoản ngoài đội thử truy cập | Không xem được chi tiết đơn hoặc CV riêng tư ngoài quyền, cũng không đọc hay gửi tin trong chat đội. |
 | Mất mạng sau khi gửi hoặc duyệt | App hiển thị trạng thái phù hợp và đồng bộ khi kết nối lại. Thử lại không tạo đơn hoặc thành viên trùng. |
 | Đóng bài khi còn đơn đang chờ | Bài dừng nhận đơn, ứng viên thấy trạng thái đã đóng cùng lý do và các suất chưa lấp trở lại hạn mức tuyển của đội. |
-| Rời đội hoặc bị loại | Đội hình cập nhật, quyền chat nhóm kết thúc, lịch sử đơn và tin nhắn đã gửi được giữ. Đội có thêm hạn mức mở bài khi có chỗ trống. |
+| Rời đội hoặc bị loại | Quyền chat nhóm kết thúc và lịch sử được giữ. Thành viên bị loại nhận thông báo và có thể nộp đơn mới cho bài còn nhận đơn khi chưa có đội trong cuộc thi. Suất trống trở lại hạn mức mở bài của đội. |
 | Home và Search | Home và Search mở cùng ID cuộc thi. Chi tiết chỉ liệt kê bài thuộc cuộc thi đó. Search dùng từ khóa, đổi tab theo thao tác người dùng và giữ ngữ cảnh khi quay lại từ link chính thức. |
 | Đề xuất, ứng tuyển và xác minh | Bài tuyển lên Search ngay khi còn mở. Cuộc thi đang chờ chỉ xuất hiện kèm bài. Ứng viên nộp đơn được, trưởng đội xác nhận sau xác minh. Chỉnh tên hoặc URL giữ nguyên ID và được phản ánh trên toàn luồng. |
 | Gộp trùng và từ chối | Tài khoản thường không gọi được API admin. Gộp không đổi ID bài và đơn. Từ chối hoặc đóng đội xung đột kết thúc đúng bài còn mở và đơn còn chờ, đồng thời giữ lịch sử. |
@@ -187,15 +187,17 @@ Khi người dùng đổi từ khóa, ViewModel tải lại trang đầu cho tab
 | --- | --- |
 | Pull request | API kiểm tra contract, typecheck, test và build. Mobile kiểm tra lint và typecheck. Web kiểm tra lint, typecheck và build. Infra kiểm tra shell và Compose. |
 | Merge API vào `main` | Sau khi CI đạt, build Docker image theo commit và push ECR. Dùng GitHub OIDC và AWS Systems Manager cho bước triển khai. EC2 pull image, áp dụng Prisma migrations, cập nhật container, rồi kiểm tra `/health`, `/ready` và `/api-docs` qua HTTPS. |
-| Merge landing page | Build React/Vite bằng `npm run build` rồi deploy `dist/` lên Cloudflare Workers Static Assets. Logo, CSS, ảnh công khai và nội dung giới thiệu nằm trong bản build. Cập nhật link tải khi APK đã qua kiểm tra trên thiết bị. |
-| Phát hành APK | Workflow **Build Android APK** gọi EAS Build profile `release` sau khi project EAS, ký build và URL API HTTPS đã được cấu hình. Ghi version, commit và link tải trong GitHub Release. Thử tải, cài và dùng bằng mạng ngoài trên Android 13/API 33. |
+| Merge landing page | CI kiểm tra hai bản build React/Vite. Dùng `npm run deploy` để build chế độ phát hành Android và đưa `dist/` lên Cloudflare Workers Static Assets. Cập nhật link tải sau khi cài thử APK. |
+| Phát hành APK | EAS Build dùng profile `release` và khóa ký phát hành. Bản 0.1.3 được build bằng EAS trên máy phát triển, sau đó cài đè lên 0.1.2 trên Android 13/API 33 và kiểm tra với API production. GitHub Release ghi phiên bản, commit và link tải. |
 | Pilot | Có ít nhất 5 người ngoài nhóm dùng APK. Đối chiếu tỷ lệ hoàn thành tác vụ ứng tuyển với lỗi/crash hoặc request thất bại. Ghi nhận vấn đề, sửa và kiểm tra lại. |
 
 Chuỗi triển khai quan trọng nhất là **đăng nhập → xem cuộc thi → ứng tuyển → duyệt vào đội → mở chat nhóm**. Kiểm tra quyền, lỗi mạng, trạng thái trống và retry trên luồng này trước khi mời tester.
 
 ## Trạng thái bàn giao
 
-API NestJS và mobile đã tích hợp các luồng MVP. Mốc codebase kiểm tra migrations và seed trên PostgreSQL mới, đối chiếu hai snapshot OpenAPI, chạy test và kiểm thử nghiệp vụ qua HTTP local. Sau mốc này, nhóm triển khai API HTTPS và kiểm chứng Google OAuth, R2 và Sentry trên bản Android phát hành. Landing page Assignment 3 đang chạy trên Cloudflare. Bản Vercel là trang tham chiếu Assignment 2. [Landing page Assignment 3](https://multition-web.trannhatbaoanhtnba.workers.dev/) · [Landing page Assignment 2](https://multition-web.vercel.app/)
+API NestJS trên EC2 phục vụ APK 0.1.3. CI kiểm tra Prisma migrations trên PostgreSQL mới, đối chiếu OpenAPI và chạy các ca nghiệp vụ qua HTTP. Trên Android 13, bản 0.1.3 cài đè được lên 0.1.2, giữ phiên và tải dữ liệu production. Nhóm dùng kịch bản pilot để ghi kết quả kiểm thử với người dùng và số liệu vận hành. [Bản phát hành Android](https://github.com/Multition/multition-mobile/releases/tag/v0.1.3) · [Kịch bản pilot](../development/assignment-3-pilot.md)
+
+Landing page Assignment 3 chạy trên Cloudflare và cung cấp APK đã phát hành. Trang Vercel trình bày prototype Assignment 2. [Landing page Assignment 3](https://multition-web.trannhatbaoanhtnba.workers.dev/) · [Landing page Assignment 2](https://multition-web.vercel.app/)
 
 Nhóm triển khai theo [phân công và mốc tích hợp](../development/assignment-3-handoff.md). Đối chiếu luồng với [API contract](https://github.com/Multition/multition-api/blob/main/openapi/MVP-CONTRACT.md) và [EERD](eerd_v0.drawio.xml) trước khi mở pull request.
 

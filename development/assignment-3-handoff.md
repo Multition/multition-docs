@@ -72,7 +72,7 @@ Khi xử lý lỗi tích hợp, gắn issue với repo và revision đã kiểm 
 
 - Home có danh sách cuộc thi nổi bật. Search có hai tab **Đội đang tuyển** và **Cuộc thi**, dùng từ khóa. Các bài trong chi tiết cuộc thi và form đăng bài phải dùng đúng ID cuộc thi.
 - Cuộc thi chờ xác minh chỉ xuất hiện kèm bài tuyển hoặc đơn liên quan. Ứng viên vẫn gửi đơn. Chỉ thao tác chấp nhận ứng viên cần cuộc thi đã xác minh. Admin sửa trên cùng record, còn gộp hoặc từ chối phải giữ lịch sử theo contract.
-- Số suất đăng thêm bằng quy mô mục tiêu trừ thành viên hiện tại, gồm trưởng đội, rồi trừ các suất chưa lấp của bài đang mở. Mỗi người tối đa một đơn cho mỗi bài và một membership đang hiệu lực trong mỗi cuộc thi. Duyệt đơn, giữ chỗ và ghi hiệu ứng liên quan trong cùng giao dịch.
+- Số suất đăng thêm bằng quy mô mục tiêu trừ thành viên hiện tại, gồm trưởng đội, rồi trừ các suất chưa lấp của bài đang mở. Mỗi người tối đa một đơn đang chờ mỗi bài và một membership đang hiệu lực trong mỗi cuộc thi. Giữ lịch sử đơn khi tư cách thành viên kết thúc và cho phép nộp lại vào bài còn nhận đơn. Duyệt đơn, giữ chỗ và ghi hiệu ứng liên quan trong cùng giao dịch.
 - CV PDF riêng tư. Người nộp chọn chia sẻ theo từng đơn. Backend kiểm tra quyền khi cấp link, giới hạn quyền chat đội theo membership đang hiệu lực và kiểm tra quyền admin ở từng thao tác.
 
 ## Bàn giao giữa các repo
