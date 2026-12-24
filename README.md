@@ -46,6 +46,7 @@
 
 | Nội dung | Liên kết |
 | --- | --- |
+| Báo cáo Assignment 3 | [Bản nháp PDF gồm phần Vấn đề và Người dùng](reports/Multition_Assignment3_draft.pdf) |
 | Android 0.1.3 | [Tải APK](https://github.com/Multition/multition-mobile/releases/download/v0.1.3/Multition-0.1.3-android.apk) · [Bản phát hành và commit](https://github.com/Multition/multition-mobile/releases/tag/v0.1.3) |
 | Giới thiệu sản phẩm | [Landing page và hướng dẫn cài](https://multition-web.trannhatbaoanhtnba.workers.dev/#download) · [Poster Multition A0](reports/Multition_Poster_A0.pdf) |
 | Thiết kế Assignment 2 | [File Figma](https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41751-4) · [Prototype tương tác](https://www.figma.com/proto/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype?node-id=41754-2&starting-point-node-id=41754%3A2) · [Behance](https://www.behance.net/gallery/258713943/Multition-Mobile-UIUX-case-study) |
