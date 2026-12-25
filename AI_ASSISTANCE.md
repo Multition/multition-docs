@@ -95,6 +95,6 @@ Hồ sơ Assignment 3 của nhóm Cyberware, đối chiếu với bản v1 của
 
 ## Biên tập hồ sơ nộp Assignment 3
 
-Codex (L2) hỗ trợ Bảo Anh đối chiếu kết quả pilot, khai báo AI, mã nguồn, slide CO3043 và minh chứng vận hành. Codex cũng hỗ trợ phân tích giả định, soạn kế hoạch kiểm chứng tiếp, đưa bảng đối tượng và thiết bị từ hồ sơ pilot vào Chương 8, đồng bộ tài liệu và rà bản PDF. Công việc này sử dụng hồ sơ gốc do nhóm thực hiện và cung cấp. Bảo Anh điều phối bản nộp và nhóm chịu trách nhiệm về nội dung.
+Codex (L2) hỗ trợ Bảo Anh đối chiếu kết quả pilot, khai báo AI, mã nguồn và minh chứng vận hành. Codex cũng hỗ trợ biên tập theo tài liệu môn học, phân tích giả định, soạn kế hoạch kiểm chứng tiếp, đưa bảng đối tượng và thiết bị từ hồ sơ pilot vào báo cáo, đồng bộ tài liệu và rà bản PDF. Công việc này sử dụng hồ sơ gốc do nhóm thực hiện và cung cấp. Bảo Anh điều phối bản nộp và nhóm chịu trách nhiệm về nội dung.
 
 [Mobile](https://github.com/Multition/multition-mobile/blob/main/AI_ASSISTANCE.md) · [Backend](https://github.com/Multition/multition-api/blob/main/AI_ASSISTANCE.md) · [Landing page](https://github.com/Multition/multition-web/blob/main/AI_ASSISTANCE.md) · [Hạ tầng](https://github.com/Multition/multition-infra/blob/main/AI_ASSISTANCE.md)
