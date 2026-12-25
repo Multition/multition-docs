@@ -19,6 +19,8 @@ Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho q
 
 Hồ sơ bàn giao Assignment 3 gồm [báo cáo PDF](../reports/Cyberware_report.pdf), [đánh giá từ 9 người dùng](assignment-3-pilot.md), [bảng kết quả](assignment-3-pilot-results.csv) và [khai báo AI theo 13 hạng mục](../AI_ASSISTANCE.md). Nhóm xác nhận ít nhất 7 người ngoài nhóm phát triển. Các phản hồi thử từ xa thuộc APK 0.1.2. Kiểm thử hồi quy và minh chứng phát hành dùng APK 0.1.3. Tệp khai báo tổng hợp dẫn đến nhật ký AI của từng repo.
 
+Tệp nộp qua trang môn học là [Cyberware_report.pdf](../reports/Cyberware_report.pdf). Báo cáo dẫn đến [APK 0.1.3](https://github.com/Multition/multition-mobile/releases/tag/v0.1.3), [landing page và hướng dẫn cài](https://multition-web.trannhatbaoanhtnba.workers.dev/#download), [poster A0](../reports/Multition_Poster_A0.pdf) và [GitHub Project](https://github.com/orgs/Multition/projects/3). Các vấn đề sau pilot còn mở được theo dõi ở [Mobile #33](https://github.com/Multition/multition-mobile/issues/33).
+
 ## Codebase Assignment 3
 
 | Repo | Phần đã tích hợp | Tiêu chí bàn giao codebase |

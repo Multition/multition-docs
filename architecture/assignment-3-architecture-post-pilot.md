@@ -1,8 +1,8 @@
 # Multition — Đặc tả kiến trúc và hướng giám sát sau pilot
 
-**Mốc đối chiếu.** Chín sinh viên dùng thử APK **0.1.2** trong đợt đánh giá 18–24/12/2026. Bản kiến trúc pilot trong tài liệu này dùng snapshot đã phát hành và kiểm chứng kỹ thuật **APK Android 0.1.3** (build **4**, commit **0cbe28e**), **API c70cdb0** và **landing page d4998ac**. Log vận hành ngày 24–25/12 được dùng làm dữ liệu lịch sử. Các thành phần CloudWatch, Synthetics, SNS, Prometheus và Grafana trong sơ đồ sau pilot là **đề xuất triển khai**. [APK và thông tin phát hành](https://github.com/Multition/multition-mobile/releases/tag/v0.1.3) · [Mã nguồn mobile](https://github.com/Multition/multition-mobile/tree/0cbe28ed2e9271e77ec8e45da69916d12713603d) · [Mã nguồn API](https://github.com/Multition/multition-api/tree/c70cdb00c31cebe71568df82b5ddf7490937e359)
+**Mốc đối chiếu.** Chín sinh viên dùng thử APK **0.1.2** trong đợt đánh giá 18–24/12/2026. Bản kiến trúc pilot trong tài liệu này dùng snapshot đã phát hành và kiểm chứng kỹ thuật **APK Android 0.1.3** (build **4**, commit **0cbe28e**), **API c70cdb0** và **landing page d4998ac**. Log vận hành ngày 24–25/12 được dùng làm dữ liệu lịch sử. Các thành phần CloudWatch bổ sung, ECS Fargate, SQS, tracing phân tán, Prometheus và Grafana trong phương án sau pilot là **đề xuất triển khai**. [APK và thông tin phát hành](https://github.com/Multition/multition-mobile/releases/tag/v0.1.3) · [Mã nguồn mobile](https://github.com/Multition/multition-mobile/tree/0cbe28ed2e9271e77ec8e45da69916d12713603d) · [Mã nguồn API](https://github.com/Multition/multition-api/tree/c70cdb00c31cebe71568df82b5ddf7490937e359)
 
-[Báo cáo Assignment 3](../reports/Cyberware_report.pdf) dùng Hình 6 cho kiến trúc hệ thống, Hình 11 cho giám sát pilot và phương án sau pilot, Hình 14 cho ba tuyến CI/CD và phát hành.
+[Báo cáo Assignment 3](../reports/Cyberware_report.pdf) dùng Hình 6 cho kiến trúc pilot, Hình 11 cho bước củng cố EC2, Hình 12–13 cho kiến trúc dịch vụ và giám sát đề xuất, Hình 16 cho ba tuyến CI/CD và phát hành. Mục 4.8 giải thích cách tính tải thử.
 
 | Sơ đồ | Phạm vi | Trạng thái |
 |---|---|---|
@@ -213,7 +213,29 @@ flowchart LR
 
 **Ưu tiên CloudWatch cho EC2 và log API, tiếp tục dùng Sentry cho lỗi APK.** Một EC2 và một API hiện có ba nhu cầu vận hành cụ thể: phát hiện gián đoạn từ bên ngoài, tìm log của một request qua nhiều bản phát hành và biết khi nào máy cạn tài nguyên. CloudWatch đáp ứng các nhu cầu này mà không cần vận hành thêm máy thu metrics. Grafana có thể đọc trực tiếp CloudWatch khi nhóm cần dashboard chung. Prometheus có giá trị khi cần metrics ứng dụng chi tiết và truy vấn dài hạn theo nhiều dịch vụ. [EC2 và CloudWatch](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html) · [Grafana CloudWatch data source](https://grafana.com/docs/grafana/latest/datasources/aws-cloudwatch/) · [Prometheus data source](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
 
-### Sơ đồ 5 — Toàn hệ thống sau pilot, phương án CloudWatch
+### Lưu lượng pilot và kịch bản kiểm thử
+
+Mẫu vận hành từ 15:00 ngày 24/12 đến 00:16:04 ngày 25/12/2026 (ICT) ghi 1.406 phản hồi API nghiệp vụ, trung bình khoảng 0,042 yêu cầu/giây, với 0 mã 5xx và p95 tại API là 1.354 ms. Ba route đọc có nhiều phản hồi 200 nhất là số hội thoại chưa đọc (351), danh sách cuộc thi (285) và danh sách bài tuyển (181). Chúng chiếm khoảng 58% số phản hồi trong mẫu. 9 người dùng thử, 14 tài khoản Auth, 12 hồ sơ và 6 tài khoản có lần đăng nhập gần nhất trong cửa sổ quan sát có phạm vi đếm khác nhau. Chưa đo DAU, tải đỉnh theo phút và số phiên đồng thời. [Hồ sơ pilot và minh chứng](../development/assignment-3-pilot.md)
+
+Giả định để kiểm thử sau pilot gồm 20 request nền/người/ngày và 20% tập trung trong 15 phút cao điểm. Mỗi màn hình chat đang mở có thể tạo 2–3 request mỗi chu kỳ 5 giây. Ước lượng đỉnh ghép tải nền trong 15 phút với polling đồng thời. Tải bổ sung từ phân trang, retry và ghi nhận đã đọc được đo riêng trong phép thử.
+
+| Kịch bản giả định | DAU | Request nền/ngày | Mở chat đồng thời | Đỉnh kết hợp trong 15 phút |
+| --- | ---: | ---: | ---: | ---: |
+| Một cộng đồng sinh viên | 100 | 2.000 | 5 | 2,4–3,4 yêu cầu/s |
+| Nhiều trường trong một kỳ tuyển | 500 | 10.000 | 25 | 12,2–17,2 yêu cầu/s |
+| Nhiều cuộc thi cùng hạn | 2.000 | 40.000 | 100 | 48,9–68,9 yêu cầu/s |
+
+Chạy thử 4, 18 và 70 yêu cầu/giây trên staging, giữ mỗi mức 15 phút. Đo độ trễ từ đầu vào công khai, tỷ lệ 5xx, tải và kết nối PostgreSQL, các mã lỗi nghiệp vụ và thời gian phát thông báo. Ngưỡng thử ban đầu là p95 dưới 2 giây, 5xx dưới 1% và ca tranh suất cuối giữ đúng một người nhận. Các mức trên là đầu vào thử, chưa xác định năng lực của EC2 hay ECS.
+
+### Kiến trúc dịch vụ đề xuất khi cần mở rộng riêng
+
+- **API Gateway HTTP API → VPC Link → internal ALB → ECS Fargate.** Giữ hợp đồng REST /v1 và triển khai riêng Profile/CV, Messaging, Recruitment Core, Notifications API và worker. PostgreSQL dùng cùng một cụm trong giai đoạn chuyển tiếp với quyền ghi theo chủ dữ liệu. [Private integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html)
+- **Recruitment Core → transactional outbox → SQS → worker.** Đơn, suất và thành viên giữ cùng giao dịch với bản ghi outbox. Worker chống trùng theo mã sự kiện và chuyển lỗi nhiều lần vào DLQ. Kiểm chứng riêng tính nhất quán nghiệp vụ, độ trễ thông báo và giới hạn pool kết nối khi tăng task. [Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+- **Giám sát dịch vụ.** CloudWatch thu access logs, log Pino, metrics Gateway/ECS/SQS và kết quả canary. Alarms gửi SNS. ADOT nhận span OTLP từ NestJS và worker để gửi X-Ray. Sentry tiếp tục ghi lỗi APK. [SQS metrics](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html) · [OpenTelemetry và X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html)
+
+Ưu tiên đo trên modular monolith trước. Sau khi tối ưu truy vấn và giảm tải polling, cân nhắc tách thành phần còn nghẽn hoặc cần phát hành riêng. Dùng bằng chứng theo từng thành phần để chọn tách Messaging hay worker thông báo, đồng thời giữ giao dịch tuyển đội trong Core.
+
+### Sơ đồ 5 — Phương án trung gian trên EC2 với CloudWatch
 
 Sơ đồ vẽ cả stack vận hành và các đường telemetry để có thể đọc độc lập với sơ đồ pilot. Đường phát hành theo Sơ đồ 2. Hạ tầng bổ sung gồm nhóm log, chỉ số máy, probe công khai, dashboard, luật cảnh báo và đường gửi thông báo. [CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html) · [CloudWatch Agent](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html) · [CloudWatch Synthetics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html)
 

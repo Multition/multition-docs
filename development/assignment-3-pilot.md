@@ -41,6 +41,8 @@ Mốc **18–24/12/2026** theo mục 1.2 của hồ sơ đánh giá. Mục 3 ghi
 
 ## Phát hiện và việc cần theo dõi
 
+[GitHub Issue #33](https://github.com/Multition/multition-mobile/issues/33) theo dõi B01, B03 và B04 với điều kiện kiểm chứng cho từng ca. Kết quả chạy lại B02 nằm trong Chương 8 của báo cáo.
+
 | Mã | Phát hiện | Người báo | Ưu tiên | Kiểm chứng hoặc bước tiếp theo |
 | --- | --- | --- | --- | --- |
 | B01 | Back hệ thống lặp và không thoát theo kỳ vọng. | 2/9 | Cao | APK 0.1.3 trên máy ảo Android 13 đã về launcher ở lần Back thứ hai sau chuỗi Trang chủ → Tìm kiếm → Trang chủ. Cần chạy lại cử chỉ hệ thống trên thiết bị của người báo. |
@@ -78,6 +80,8 @@ Cửa sổ tổng hợp từ 15:00:00 ngày 24/12 đến 00:16:04 ngày 25/12/20
 | Sentry pilot | Hai nhóm với ba sự kiện trong bộ lọc 24 giờ khi kiểm tra rạng sáng 25/12. Ví dụ MULTITION-MOBILE-4, sự kiện de2cc675 lúc 22:42:37 ngày 24/12. Android 14, APK 0.1.3 build 4, current-user, status=network, handled=yes. | Số đếm theo dashboard và phạm vi lọc. Ca ngắt mạng kiểm soát ở MULTITION-MOBILE-6 được ghi riêng. |
 
 Ảnh trong [báo cáo](../reports/Cyberware_report.pdf) được cắt từ màn hình Supabase SQL Editor, Sentry và đầu ra AWS Systems Manager. Ảnh Pino lưu lần đọc mẫu ban đầu gồm 589 phản hồi lúc 21:21 ngày 24/12. Bảng trên dùng lần đọc mở rộng.
+
+Mẫu mở rộng tương đương khoảng 0,042 phản hồi API nghiệp vụ mỗi giây trong 9 giờ 16 phút 4 giây. Ba route đọc nhiều nhất là số hội thoại chưa đọc (351 phản hồi 200), danh sách cuộc thi (285) và danh sách bài tuyển (181). Xem giả định tải đỉnh, polling và tiêu chí kiểm thử trong [kiến trúc sau pilot](../architecture/assignment-3-architecture-post-pilot.md#lưu-lượng-pilot-và-kịch-bản-kiểm-thử).
 
 ## Kịch bản kiểm chứng lại trên APK 0.1.3
 
