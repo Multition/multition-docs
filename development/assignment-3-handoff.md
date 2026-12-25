@@ -17,6 +17,8 @@ Mở cả workspace từ `multition-infra/Multition.code-workspace` hoặc mở 
 
 Dùng OpenAPI làm nguồn cho giao tiếp HTTP, tài liệu nghiệp vụ cho quyền và chuyển trạng thái, Figma cho giao diện. Nếu các nguồn lệch nhau, ghi ví dụ cụ thể vào issue để Bảo Anh chốt cùng người phụ trách trước khi sửa contract. Bản tài liệu, ảnh và Behance của Assignment 1–2 ghi lại các giai đoạn trước.
 
+Hồ sơ bàn giao Assignment 3 gồm [báo cáo PDF](../reports/Cyberware_report.pdf), [đánh giá từ 9 người dùng](assignment-3-pilot.md), [bảng kết quả](assignment-3-pilot-results.csv) và [khai báo AI theo 13 hạng mục](../AI_ASSISTANCE.md). Nhóm xác nhận ít nhất 7 người ngoài nhóm phát triển. Các phản hồi thử từ xa thuộc APK 0.1.2. Kiểm thử hồi quy và minh chứng phát hành dùng APK 0.1.3. Tệp khai báo tổng hợp dẫn đến nhật ký AI của từng repo.
+
 ## Codebase Assignment 3
 
 | Repo | Phần đã tích hợp | Tiêu chí bàn giao codebase |
